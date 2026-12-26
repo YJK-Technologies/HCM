@@ -17,6 +17,7 @@ function AttriDetInput({ }) {
   const [attributedetails_code, setAttributedetails_code] = useState("");
   const [attributedetails_name, setAttributedetails_name] = useState("");
   const [descriptions, setDescriptions] = useState("");
+  const [order_no, setOrder_no] = useState("");
   const navigate = useNavigate();
   const [statusdrop, setCodedrop] = useState([]);
   const [selectedRows, setSelectedRows] = useState([]);
@@ -27,6 +28,7 @@ function AttriDetInput({ }) {
   const subcode = useRef(null);
   const detailname = useRef(null);
   const description = useRef(null);
+  const orderno = useRef(null);
   const [hasValueChanged, setHasValueChanged] = useState(false);
   const created_by = sessionStorage.getItem('selectedUserCode')
   const [isSelectCode, setIsSelectCode] = useState(false);
@@ -86,6 +88,7 @@ function AttriDetInput({ }) {
         setAttributedetails_code(attribute.attributedetails_code || "");
         setAttributedetails_name(attribute.attributedetails_name || "");
         setDescriptions(attribute.descriptions || "");
+        setOrder_no(attribute.order_no || "");
       }
     } catch (err) {
       console.error(err);
@@ -102,6 +105,7 @@ function AttriDetInput({ }) {
     setAttributedetails_code("");
     setAttributedetails_name("");
     setDescriptions("");
+    setOrder_no("");
   };
 
   // useEffect(() => {
@@ -169,6 +173,7 @@ function AttriDetInput({ }) {
           attributedetails_code,
           attributedetails_name,
           descriptions,
+          order_no: Number(order_no),
           created_by: sessionStorage.getItem('selectedUserCode')
         }),
       });
@@ -237,8 +242,7 @@ function AttriDetInput({ }) {
     if (
       !attributeheader_code ||
       !attributedetails_code ||
-      !attributedetails_name ||
-      !descriptions
+      !attributedetails_name 
 
     ) {
       setError(true);
@@ -261,6 +265,7 @@ function AttriDetInput({ }) {
           attributedetails_code,
           attributedetails_name,
           descriptions,
+          order_no: Number(order_no),
           created_by,
           modified_by,
           company_code: sessionStorage.getItem("selectedCompanyCode"),
@@ -397,8 +402,38 @@ function AttriDetInput({ }) {
                 maxLength={250}
                 ref={description}
                 // onKeyDown={(e) => handleKeyDown(e, description)}
+                // onKeyDown={(e) => {
+                //   if (e.key === 'Enter') {
+                //     if (mode === "create") {
+                //       handleInsert();
+                //     } else {
+                //       handleUpdate();
+                //     }
+                //   }
+                // }}
+                onKeyDown={(e) => handleKeyDown(e, orderno, detailname)}
+              />
+              <label for="rid" className="exp-form-labels">Description</label>
+            </div>
+          </div>
+
+          <div className="col-md-2">
+            <div className="inputGroup">
+              <input
+                id="addesc"
+                className="exp-input-field form-control"
+                type="text"
+                inputMode="numeric"
+                placeholder=""
+                title="Please Enter the Order No"
+                value={order_no}
+                onChange={(e) => {
+                  setOrder_no(e.target.value.replace(/\D/g, ""));
+                }}
+                maxLength={250}
+                ref={orderno}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
+                  if (e.key === "Enter") {
                     if (mode === "create") {
                       handleInsert();
                     } else {
@@ -407,7 +442,9 @@ function AttriDetInput({ }) {
                   }
                 }}
               />
-              <label for="rid" className="exp-form-labels">Description</label>
+              <label htmlFor="addesc" className="exp-form-labels">
+                Order No
+              </label>
             </div>
           </div>
 

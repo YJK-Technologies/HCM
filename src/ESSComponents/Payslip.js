@@ -85,6 +85,26 @@ const generatePDF = async (payslip) => {
     scale: 3,
   });
 
+  // await new Promise((resolve) => {
+  //   let attempts = 0;
+  //   const checkReady = () => {
+  //     const logo = tempDiv.querySelector("img");
+  //     // Resolve if there is no logo, the logo finished loading, or 2 seconds (20 * 100ms) have passed
+  //     if (!logo || logo.complete || attempts >= 20) {
+  //       setTimeout(resolve, 150);
+  //     } else {
+  //       attempts++;
+  //       setTimeout(checkReady, 100);
+  //     }
+  //   };
+  //   checkReady();
+  // });
+
+  // const canvas = await html2canvas(tempDiv, {
+  //   useCORS: true,
+  //   scale: 1.5, // Reduced from 3 to speed up rendering and cut PDF size
+  // });
+
   const imgData = canvas.toDataURL("image/png");
   const pdf = new jsPDF("p", "mm", "a4");
   const pdfWidth = pdf.internal.pageSize.getWidth();

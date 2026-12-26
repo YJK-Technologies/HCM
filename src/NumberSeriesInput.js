@@ -1,17 +1,15 @@
+// NumberSeriesInput.js 
 import React, { useState, useEffect, useRef } from "react";
 import "./input.css";
-//import "./exp.css";
 import "bootstrap/dist/css/bootstrap.min.css";
-import * as icons from "react-bootstrap-icons";
-import { useNavigate } from "react-router-dom";
-import Select from 'react-select'
+import { useNavigate, useLocation } from "react-router-dom";
+import Select from 'react-select';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import LoadingScreen from './Loading';
-import { useLocation } from "react-router-dom";
 const config = require('./Apiconfig');
 
-function NumberSeriesInput({ }) {
+function NumberSeriesInput() {
   const [Screen_Type, setScreen_Type] = useState("");
   const [screentypedrop, setscreentypedrop] = useState([]);
   const [Start_Year, setStart_Year] = useState("");
@@ -21,16 +19,22 @@ function NumberSeriesInput({ }) {
   const [End_No, setEnd_No] = useState(10000);
   const [comtext, secomtext] = useState("");
   const [selectedscreentype, setselectedscreentype] = useState('');
-  const [selectedRows, setSelectedRows] = useState([]);
   const [statusdrop, setStatusdrop] = useState([]);
   const [booleandrop, setBooleandrop] = useState([]);
+  const [billFormatDrop, setBillFormatDrop] = useState([]);
+  const [codeGenerateDrop, setCodeGenerateDrop] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedStatus, setselectedStatus] = useState('');
   const [selectedBoolean, setselectedBoolean] = useState('');
+  const [selectedBillFormat, setSelectedBillFormat] = useState('');
+  const [selectedCodeGenerate, setSelectedCodeGenerate] = useState('');
   const [status, setStatus] = useState("");
   const [number_prefix, setNumber_prefix] = useState("");
+  const [billFormat, setBillFormat] = useState("");
+  const [codeGenerate, setCodeGenerate] = useState("");
   const [error, setError] = useState(false);
   const navigate = useNavigate();
+
   const startyear = useRef(null);
   const screentype = useRef(null);
   const endyear = useRef(null);
@@ -40,26 +44,29 @@ function NumberSeriesInput({ }) {
   const text = useRef(null);
   const Status = useRef(null);
   const numpre = useRef(null);
+  const bill = useRef(null);
+  const CodeGenerate = useRef(null);
+
   const [hasValueChanged, setHasValueChanged] = useState(false);
-  const created_by = sessionStorage.getItem('selectedUserCode')
   const [isSelectedscreentype, setIsSelectedscreentype] = useState(false);
   const [isSelectedStatus, setIsSelectStatus] = useState(false);
   const [isSelectedBoolean, setIsSelectBoolean] = useState(false);
+  const [isSelectedBillFormat, setIsSelectBillFormat] = useState(false);
+  const [isSelectedCodeGenerate, setIsSelectCodeGenerate] = useState(false);
 
   const modified_by = sessionStorage.getItem("selectedUserCode");
+  const company_code = sessionStorage.getItem('selectedCompanyCode');
 
   const location = useLocation();
   const locationState = location.state || {};
-  const mode = locationState.mode || "create"; // ✅ default fallback
-  const selectedRow = locationState.selectedRow || null;
+  const mode = locationState.mode || "create";
   const screenType = location.state?.Screen_Type;
   const startYear = location.state?.Start_Year;
   const endYear = location.state?.End_Year;
-  const company_code = sessionStorage.getItem('selectedCompanyCode');
 
   useEffect(() => {
     if (!location.state) {
-      clearInputFields(); // ensure fresh create mode
+      clearInputFields();
     }
   }, []);
 
@@ -72,12 +79,9 @@ function NumberSeriesInput({ }) {
   const fetchNumberSeriesData = async () => {
     try {
       setLoading(true);
-
       const response = await fetch(`${config.apiBaseUrl}/getNumberSeriesData`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           Screen_Type: screenType,
           Start_Year: startYear,
@@ -94,24 +98,35 @@ function NumberSeriesInput({ }) {
         setStart_Year(numberSeries.Start_Year || "");
         setEnd_Year(numberSeries.End_Year || "");
         setStart_No(numberSeries.Start_No || "");
-        setRunning_No(numberSeries.Running_No || "");
+        setRunning_No(numberSeries.Running_No ?? "0");
         setEnd_No(numberSeries.End_No || "");
         secomtext(numberSeries.comtext || "");
         setScreen_Type(numberSeries.Screen_Type || "");
         setStatus(numberSeries.Status || "");
         setNumber_prefix(numberSeries.number_prefix || "");
-        setselectedscreentype({
+        setBillFormat(numberSeries.bill_format || "");
+        setCodeGenerate(numberSeries.code_generation || "");
+
+        setselectedscreentype(numberSeries.Screen_Type ? {
           label: numberSeries.Screen_Type,
           value: numberSeries.Screen_Type,
-        });
-        setselectedStatus({
+        } : '');
+        setselectedStatus(numberSeries.Status ? {
           label: numberSeries.Status,
           value: numberSeries.Status,
-        });
-        setselectedBoolean({
+        } : '');
+        setselectedBoolean(numberSeries.number_prefix ? {
           label: numberSeries.number_prefix,
           value: numberSeries.number_prefix,
-        });
+        } : '');
+        setSelectedBillFormat(numberSeries.bill_format ? {
+          label: numberSeries.bill_format,
+          value: numberSeries.bill_format,
+        } : '');
+        setSelectedCodeGenerate(numberSeries.code_generation ? {
+          label: numberSeries.code_generation,
+          value: numberSeries.code_generation,
+        } : '');
       }
     } catch (err) {
       console.error(err);
@@ -131,49 +146,24 @@ function NumberSeriesInput({ }) {
     setStatus("");
     setNumber_prefix("");
     secomtext("");
+    setBillFormat("");
+    setCodeGenerate("");
     setselectedscreentype("");
     setselectedStatus("");
     setselectedBoolean("");
-  }
-
-  // useEffect(() => {
-  //   if (mode === "update" && selectedRow) {
-  //     setStart_Year(selectedRow.Start_Year || "");
-  //     setEnd_Year(selectedRow.End_Year || "");
-  //     setStart_No(selectedRow.Start_No || "");
-  //     setRunning_No(selectedRow.Running_No || "");
-  //     setEnd_No(selectedRow.End_No || "");
-  //     secomtext(selectedRow.comtext || "");
-  //     setScreen_Type(selectedRow.Screen_Type || "");
-  //     setStatus(selectedRow.Status || "");
-  //     setNumber_prefix(selectedRow.number_prefix || "");
-  //     setselectedscreentype({
-  //       label: selectedRow.Screen_Type,
-  //       value: selectedRow.Screen_Type,
-  //     });
-  //     setselectedStatus({
-  //       label: selectedRow.Status,
-  //       value: selectedRow.Status,
-  //     });
-  //     setselectedBoolean({
-  //       label: selectedRow.number_prefix,
-  //       value: selectedRow.number_prefix,
-  //     });
-
-  //   } else if (mode === "create") {
-  //     clearInputFields();
-  //   }
-  // }, [mode, selectedRow]);
-
+    setSelectedBillFormat("");
+    setSelectedCodeGenerate("");
+  };
 
   const handleUpdate = async () => {
     if (
       !Start_Year ||
       !End_Year ||
       !Start_No ||
-      !Running_No ||
+      Running_No === "" ||
       !End_No ||
-      !comtext
+      !comtext ||
+      !billFormat
     ) {
       setError(true);
       toast.warning("Missing Required Fields");
@@ -185,32 +175,28 @@ function NumberSeriesInput({ }) {
     try {
       const response = await fetch(`${config.apiBaseUrl}/NumberSeriesUpdate`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           company_code: sessionStorage.getItem('selectedCompanyCode'),
           Screen_Type: selectedscreentype.value,
-          Start_Year: Start_Year,
-          End_Year: End_Year,
-          Running_No: Running_No,
-          Start_No: Start_No,
-          End_No: End_No,
+          Start_Year,
+          End_Year,
+          Running_No,
+          Start_No,
+          End_No,
           text: comtext,
-          number_prefix: number_prefix,
+          number_prefix,
           Status: status,
+          bill_format: billFormat,
+          code_generation: codeGenerate,
           modified_by,
         }),
       });
       if (response.ok) {
         toast.success("Data Updated successfully", {
-          onClose: () => {
-            // clearInputFields();
-            setError(false)
-          }
+          onClose: () => setError(false)
         });
-      }
-      else {
+      } else {
         const errorResponse = await response.json();
         console.error(errorResponse.message);
         toast.warning(errorResponse.message);
@@ -225,27 +211,20 @@ function NumberSeriesInput({ }) {
 
   useEffect(() => {
     const company_code = sessionStorage.getItem('selectedCompanyCode');
-
     fetch(`${config.apiBaseUrl}/screentype`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ company_code })
     })
       .then((data) => data.json())
       .then((val) => setscreentypedrop(val));
   }, []);
 
-
   useEffect(() => {
     const company_code = sessionStorage.getItem('selectedCompanyCode');
-
     fetch(`${config.apiBaseUrl}/status`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ company_code })
     })
       .then((data) => data.json())
@@ -253,20 +232,40 @@ function NumberSeriesInput({ }) {
       .catch((error) => console.error('Error fetching data:', error));
   }, []);
 
-
   useEffect(() => {
     const company_code = sessionStorage.getItem('selectedCompanyCode');
-
     fetch(`${config.apiBaseUrl}/getboolean`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ company_code })
     })
       .then((data) => data.json())
       .then((val) => setBooleandrop(val))
       .catch((error) => console.error('Error fetching data:', error));
+  }, []);
+
+  useEffect(() => {
+    const company_code = sessionStorage.getItem('selectedCompanyCode');
+    fetch(`${config.apiBaseUrl}/getBillFormat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ company_code })
+    })
+      .then((data) => data.json())
+      .then((val) => setBillFormatDrop(val))
+      .catch((error) => console.error('Error fetching bill format:', error));
+  }, []);
+
+  useEffect(() => {
+    const company_code = sessionStorage.getItem('selectedCompanyCode');
+    fetch(`${config.apiBaseUrl}/getCodeGenerate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ company_code })
+    })
+      .then((data) => data.json())
+      .then((val) => setCodeGenerateDrop(val))
+      .catch((error) => console.error('Error fetching code generate:', error));
   }, []);
 
   const filteredOptionscreentype = Array.isArray(screentypedrop)
@@ -290,6 +289,20 @@ function NumberSeriesInput({ }) {
     }))
     : [];
 
+  const filteredOptionBillFormat = Array.isArray(billFormatDrop)
+    ? billFormatDrop.map((option) => ({
+      value: option.attributedetails_name,
+      label: option.attributedetails_name,
+    }))
+    : [];
+
+  const filteredOptionCodeGenerate = Array.isArray(codeGenerateDrop)
+    ? codeGenerateDrop.map((option) => ({
+      value: option.attributedetails_name,
+      label: option.attributedetails_name,
+    }))
+    : [];
+
   useEffect(() => {
     if (mode === "create") {
       const today = new Date();
@@ -297,7 +310,6 @@ function NumberSeriesInput({ }) {
       const currentMonth = today.getMonth();
 
       let financialYearStartDate, financialYearEndDate;
-
       if (currentMonth < 3) {
         financialYearStartDate = `${currentYear - 1}-04-01`;
         financialYearEndDate = `${currentYear}-03-31`;
@@ -314,25 +326,30 @@ function NumberSeriesInput({ }) {
   const handleChangescreentype = (selectedscreentype) => {
     setselectedscreentype(selectedscreentype);
     setScreen_Type(selectedscreentype ? selectedscreentype.value : '');
-
   };
 
   const handleChangeStatus = (selectedStatus) => {
     setselectedStatus(selectedStatus);
     setStatus(selectedStatus ? selectedStatus.value : '');
-
   };
 
   const handleChangeBoolean = (selectedBoolean) => {
     setselectedBoolean(selectedBoolean);
     setNumber_prefix(selectedBoolean ? selectedBoolean.value : '');
+  };
 
+  const handleChangeBillFormat = (selectedBillFormat) => {
+    setSelectedBillFormat(selectedBillFormat);
+    setBillFormat(selectedBillFormat ? selectedBillFormat.value : '');
+  };
+
+  const handleChangeCodeGenerate = (selectedCodeGenerate) => {
+    setSelectedCodeGenerate(selectedCodeGenerate);
+    setCodeGenerate(selectedCodeGenerate ? selectedCodeGenerate.value : '');
   };
 
   const handleInsert = async () => {
-    if (
-      !Screen_Type
-    ) {
+    if (!Screen_Type || !billFormat) {
       setError(true);
       toast.warning("Missing Required Fields");
       return;
@@ -343,9 +360,7 @@ function NumberSeriesInput({ }) {
     try {
       const response = await fetch(`${config.apiBaseUrl}/addNumberseries`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           company_code: sessionStorage.getItem('selectedCompanyCode'),
           Screen_Type,
@@ -357,14 +372,16 @@ function NumberSeriesInput({ }) {
           comtext,
           number_prefix,
           status,
+          bill_format: billFormat,
+          code_generation: codeGenerate,
           created_by: sessionStorage.getItem('selectedUserCode')
         }),
       });
       if (response.ok) {
-        toast.success("Data updated successfully", {
+        toast.success("Data inserted successfully", {
           onClose: () => {
             clearInputFields();
-            setError(false)
+            setError(false);
           }
         });
       } else {
@@ -384,7 +401,6 @@ function NumberSeriesInput({ }) {
     navigate("/NumberSeries", {
       state: {
         refreshGrid: true,
-        // preservedRowData: location.state?.preservedRowData,
         preservedInputs: location.state?.preservedInputs
       }
     });
@@ -396,7 +412,6 @@ function NumberSeriesInput({ }) {
         await handleKeyDownStatus(e);
         setHasValueChanged(false);
       }
-
       if (value) {
         nextFieldRef.current.focus();
       } else {
@@ -406,21 +421,20 @@ function NumberSeriesInput({ }) {
   };
 
   const handleKeyDownStatus = async (e) => {
-    if (e.key === 'Enter' && hasValueChanged) { // Only trigger search if the value has changed
-      // Trigger the search function
-      setHasValueChanged(false); // Reset the flag after search
+    if (e.key === 'Enter' && hasValueChanged) {
+      setHasValueChanged(false);
     }
   };
 
   return (
-    <div class="container-fluid Topnav-screen ">
-      <div className="">
-        <div class="">
+    <div className="container-fluid Topnav-screen">
+      <div>
+        <div>
           {loading && <LoadingScreen />}
           <ToastContainer position="top-right" className="toast-design" theme="colored" />
           <div className="shadow-lg p-1 bg-light rounded main-header-box">
             <div className="header-flex">
-              <h1 className="page-title">{mode === "update" ? 'Update Number Series ' : 'Add Number Series'} </h1>
+              <h1 className="page-title">{mode === "update" ? 'Update Number Series ' : 'Add Number Series'}</h1>
               <div className="action-wrapper">
                 <div className="action-icon delete" onClick={handleNavigate}>
                   <span className="tooltip">Close</span>
@@ -463,14 +477,14 @@ function NumberSeriesInput({ }) {
                 <div className="inputGroup">
                   <input
                     id="acc"
-                    class="exp-input-field form-control"
+                    className="exp-input-field form-control"
                     type="date"
                     placeholder=""
-                    required title="Please Enter the Start Year"
+                    required
+                    title="Please Enter the Start Year"
                     value={Start_Year}
                     onChange={(e) => setStart_Year(e.target.value)}
                     maxLength={9}
-                    // readOnly
                     ref={startyear}
                     onKeyDown={(e) => handleKeyDown(e, endyear, startyear)}
                   />
@@ -482,14 +496,14 @@ function NumberSeriesInput({ }) {
                 <div className="inputGroup">
                   <input
                     id="acc"
-                    class="exp-input-field form-control"
+                    className="exp-input-field form-control"
                     type="date"
                     placeholder=""
-                    required title="Please Enter the End Year"
+                    required
+                    title="Please Enter the End Year"
                     value={End_Year}
                     onChange={(e) => setEnd_Year(e.target.value)}
                     maxLength={9}
-                    // readOnly
                     ref={endyear}
                     onKeyDown={(e) => handleKeyDown(e, strtno, endyear)}
                   />
@@ -501,10 +515,11 @@ function NumberSeriesInput({ }) {
                 <div className="inputGroup">
                   <input
                     id="acc"
-                    class="exp-input-field form-control"
+                    className="exp-input-field form-control"
                     type="number"
                     placeholder=""
-                    required title="Please Enter the Start No"
+                    required
+                    title="Please Enter the Start No"
                     value={Start_No}
                     onChange={(e) => setStart_No(e.target.value)}
                     maxLength={9}
@@ -519,17 +534,18 @@ function NumberSeriesInput({ }) {
                 <div className="inputGroup">
                   <input
                     id="acc"
-                    class="exp-input-field form-control"
+                    className="exp-input-field form-control"
                     type="number"
                     placeholder=""
-                    required title="Please Enter the Running No"
+                    required
+                    title="Please Enter the Running No"
                     value={Running_No}
                     onChange={(e) => setRunning_No(e.target.value)}
                     maxLength={9}
                     ref={runno}
                     onKeyDown={(e) => handleKeyDown(e, endno, runno)}
                   />
-                  <label className={`exp-form-labels ${error && !Running_No ? 'text-danger' : ''}`}>Running No<span className="text-danger">*</span></label>
+                  <label className={`exp-form-labels ${error && Running_No === "" ? 'text-danger' : ''}`}>Running No<span className="text-danger">*</span></label>
                 </div>
               </div>
 
@@ -537,10 +553,11 @@ function NumberSeriesInput({ }) {
                 <div className="inputGroup">
                   <input
                     id="acc"
-                    class="exp-input-field form-control"
+                    className="exp-input-field form-control"
                     type="number"
                     placeholder=""
-                    required title="Please Enter the End No"
+                    required
+                    title="Please Enter the End No"
                     value={End_No}
                     onChange={(e) => setEnd_No(e.target.value)}
                     maxLength={9}
@@ -587,7 +604,8 @@ function NumberSeriesInput({ }) {
                     classNamePrefix="react-select"
                     isClearable
                     ref={Status}
-                    required title="Please select a status"
+                    required
+                    title="Please select a status"
                     onKeyDown={(e) => handleKeyDown(e, numpre, Status)}
                   />
                   <label className={`floating-label ${error && !selectedStatus ? 'text-danger' : ''}`}>Status<span className="text-danger">*</span></label>
@@ -613,6 +631,55 @@ function NumberSeriesInput({ }) {
                     isClearable
                     required
                     ref={numpre}
+                    onKeyDown={(e) => handleKeyDown(e, bill, numpre)}
+                  />
+                  <label className={`floating-label ${error && !selectedBoolean ? 'text-danger' : ''}`}>Number Prefix<span className="text-danger">*</span></label>
+                </div>
+              </div>
+
+              <div className="col-md-2">
+                <div
+                  className={`inputGroup selectGroup 
+                  ${selectedBillFormat ? "has-value" : ""} 
+                  ${isSelectedBillFormat ? "is-focused" : ""}`}
+                  title="Please Select the Bill Format"
+                >
+                  <Select
+                    id="billFormat"
+                    value={selectedBillFormat}
+                    onChange={handleChangeBillFormat}
+                    options={filteredOptionBillFormat}
+                    placeholder=" "
+                    onFocus={() => setIsSelectBillFormat(true)}
+                    onBlur={() => setIsSelectBillFormat(false)}
+                    classNamePrefix="react-select"
+                    isClearable
+                    required
+                    ref={bill}
+                    onKeyDown={(e) => handleKeyDown(e, CodeGenerate, bill)}
+                  />
+                  <label className={`floating-label ${error && !billFormat ? 'text-danger' : ''}`}>Bill Format<span className="text-danger">*</span></label>
+                </div>
+              </div>
+
+              <div className="col-md-2">
+                <div
+                  className={`inputGroup selectGroup 
+                  ${selectedCodeGenerate ? "has-value" : ""} 
+                  ${isSelectedCodeGenerate ? "is-focused" : ""}`}
+                  title="Please Select the Code Generate"
+                >
+                  <Select
+                    id="codeGenerate"
+                    value={selectedCodeGenerate}
+                    onChange={handleChangeCodeGenerate}
+                    options={filteredOptionCodeGenerate}
+                    placeholder=" "
+                    onFocus={() => setIsSelectCodeGenerate(true)}
+                    onBlur={() => setIsSelectCodeGenerate(false)}
+                    classNamePrefix="react-select"
+                    isClearable
+                    ref={CodeGenerate}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         if (mode === "create") {
@@ -623,21 +690,21 @@ function NumberSeriesInput({ }) {
                       }
                     }}
                   />
-                  <label className={`floating-label ${error && !selectedBoolean ? 'text-danger' : ''}`}>Number Prefix<span className="text-danger">*</span></label>
+                  <label className="floating-label">Code Generate</label>
                 </div>
               </div>
 
-              <div class="col-12">
+              <div className="col-12">
                 <div className="search-btn-wrapper">
                   {mode === "create" ? (
                     <div className="icon-btn save" onClick={handleInsert}>
                       <span className="tooltip">Save</span>
-                      <i class="fa-solid fa-floppy-disk"></i>
+                      <i className="fa-solid fa-floppy-disk"></i>
                     </div>
                   ) : (
                     <div className="icon-btn update" onClick={handleUpdate}>
                       <span className="tooltip">Update</span>
-                      <i class="fa-solid fa-pen-to-square"></i>
+                      <i className="fa-solid fa-pen-to-square"></i>
                     </div>
                   )}
                 </div>
@@ -646,8 +713,8 @@ function NumberSeriesInput({ }) {
           </div>
         </div>
       </div>
-
     </div>
   );
 }
+
 export default NumberSeriesInput;
