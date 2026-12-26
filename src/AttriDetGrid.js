@@ -23,6 +23,7 @@ function AttriDetGrid() {
   const [attributedetails_code, setattributedetails_code] = useState("");
   const [attributedetails_name, setattributedetails_name] = useState("");
   const [descriptions, setdescriptions] = useState("");
+  const [order_no, setorder_no] = useState('');
   const [editedData, setEditedData] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -69,6 +70,7 @@ function AttriDetGrid() {
       setattributedetails_code(inputs.attributedetails_code || "");
       setattributedetails_name(inputs.attributedetails_name || "");
       setdescriptions(inputs.descriptions || "");
+      setorder_no(inputs.order_no || "");
 
       if (location.state?.refreshGrid) {
         handleSearch(inputs);
@@ -81,6 +83,7 @@ function AttriDetGrid() {
     setattributedetails_code("");
     setattributedetails_name("");
     setdescriptions("");
+    setorder_no("");
     setRowData([]);
   };
 
@@ -103,6 +106,7 @@ function AttriDetGrid() {
           attributedetails_code: searchParams?.attributedetails_code ?? attributedetails_code,
           attributedetails_name: searchParams?.attributedetails_name ?? attributedetails_name,
           descriptions: searchParams?.descriptions ?? descriptions,
+          order_no: Number(searchParams?.order_no ?? order_no),
         }),
       });
 
@@ -198,6 +202,16 @@ function AttriDetGrid() {
         maxLength: 250,
       },
     },
+    {
+      headerName: "Order No",
+      field: "order_no",
+      editable: true,
+      cellStyle: { textAlign: "center" },
+      // minWidth: 150,
+      cellEditorParams: {
+        maxLength: 250,
+      },
+    },
   ];
 
   const defaultColDef = {
@@ -244,6 +258,7 @@ function AttriDetGrid() {
         "Sub Code": formatValue(row.attributedetails_code),
         "Detail Name": formatValue(row.attributedetails_name),
         "Description": formatValue(row.descriptions),
+        "Order No": formatValue(row.order_no),
       };
     });
 
@@ -465,6 +480,7 @@ function AttriDetGrid() {
           attributedetails_code,
           attributedetails_name,
           descriptions,
+          order_no,
         },
       },
     });
@@ -804,6 +820,24 @@ function AttriDetGrid() {
               <label for="state" class="exp-form-labels">Description</label>
             </div>
           </div>
+
+          {/* <div className="col-md-2">
+            <div className="inputGroup">
+              <input
+                id="state"
+                className="exp-input-field form-control"
+                type="text"
+                placeholder=""
+                required
+                title="Please Enter the Order No"
+                value={order_no}
+                maxLength={250}
+                onChange={(e) => setorder_no(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+              />
+              <label for="state" class="exp-form-labels">Order No</label>
+            </div>
+          </div> */}
 
           {/* Search + Reload Buttons */}
           <div className="col-md-2 d-flex justify-content-md-start justify-content-end align-items-center">
