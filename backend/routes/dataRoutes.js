@@ -908,6 +908,8 @@ router.post("/getDefaultUserCompany",dataController.getDefaultUserCompany)
 router.post("/userSettingsInsert",dataController.userSettingsInsert)
 router.post("/getUserSettings",dataController.getUserSettings)
 router.post("/GetLocations",dataController.GetLocations)
+router.post("/getBillFormat",dataController.getBillFormat)
+router.post("/getCodeGenerate", dataController.getCodeGenerate);
 
 
 

@@ -225,7 +225,7 @@ const getvariant = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Item_variant','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Item_variant','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -241,7 +241,7 @@ const getuom = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'UOM','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'UOM','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -257,7 +257,7 @@ const getCity = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'city','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'city','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -273,7 +273,7 @@ const getCountry = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'country','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'country','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -289,7 +289,7 @@ const getState = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'state','','',' ', ' ' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'state','','',' ', ' ' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -305,7 +305,7 @@ const getStatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'status','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'status','','','', '' ,0, '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -335,7 +335,7 @@ const getShift = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Shift','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Shift','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -351,7 +351,7 @@ const getTransaction = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Transaction Type','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Transaction Type','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -367,7 +367,7 @@ const getGender = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Gender','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Gender','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -383,7 +383,7 @@ const getLoginorout = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Log IN/OUT','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Log IN/OUT','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -399,7 +399,7 @@ const getDeletepermission = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'deletepermission','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'deletepermission','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -415,7 +415,7 @@ const getregisterbrand = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Register_brand','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Register_brand','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -431,7 +431,7 @@ const getboolean = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'boolean','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'boolean','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -447,7 +447,7 @@ const getourbrand = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'our_brand','','','', '' , '','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'our_brand','','','', '' , 0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -473,7 +473,7 @@ const getInthdrcode = async (req, res) => {
 const gethdrcode = async (req, res) => {
   try {
     await connection.connectToDatabase();
-    const result = await sql.query("EXEC sp_attribute_Info_pavun 'TS','','', '','','','','','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+    const result = await sql.query("EXEC sp_attribute_Info 'TS','','', '','','','',0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -501,7 +501,7 @@ const getUsertype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'User Type', '','','','','','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'User Type', '','','','',0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -517,7 +517,7 @@ const getscreentype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Sc type','', '','','','','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Sc type','', '','','',0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -604,7 +604,7 @@ const getPaytype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'paytype','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'paytype','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -620,7 +620,7 @@ const getPurchasetype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PurchaseType','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PurchaseType','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -636,7 +636,7 @@ const getSalestype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'SalesType','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'SalesType','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -652,7 +652,7 @@ const getordertype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'ORDER TYPE','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'ORDER TYPE','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -1485,7 +1485,7 @@ const getAllattributedetData = async (req, res) => {
   try {
     await connection.connectToDatabase();
     const result =
-      await sql.query(`EXEC sp_attribute_Info_pavun 'A','','', '','','','','','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`);
+      await sql.query(`EXEC sp_attribute_Info 'A','','', '','','','',0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`);
 
     res.json(result.recordset);
   } catch (err) {
@@ -1502,6 +1502,7 @@ const addattridetData = async (req, res) => {
     attributedetails_code,
     attributedetails_name,
     descriptions,
+    order_no,
     created_by,
     modified_by,
     tempstr1,
@@ -1534,6 +1535,7 @@ const addattridetData = async (req, res) => {
       .input("attributedetails_code", sql.NVarChar, attributedetails_code)
       .input("attributedetails_name", sql.NVarChar, attributedetails_name)
       .input("descriptions", sql.NVarChar, descriptions)
+      .input("order_no", sql.Int, order_no)
       .input("created_by", sql.NVarChar, created_by)
       .input("modified_by", sql.NVarChar, modified_by)
       .input("tempstr1", sql.NVarChar, tempstr1)
@@ -1544,7 +1546,7 @@ const addattridetData = async (req, res) => {
       .input("datetime2", sql.NVarChar, datetime2)
       .input("datetime3", sql.NVarChar, datetime3)
       .input("datetime4", sql.NVarChar, datetime4)
-      .query(`EXEC sp_attribute_Info_pavun @mode,@company_code,@attributeheader_code, '',@attributedetails_code,@attributedetails_name,@descriptions,@created_by,@modified_by,@tempstr1, @tempstr2, @tempstr3, @tempstr4, 
+      .query(`EXEC sp_attribute_Info @mode,@company_code,@attributeheader_code, '',@attributedetails_code,@attributedetails_name,@descriptions,@order_no,@created_by,@modified_by,@tempstr1, @tempstr2, @tempstr3, @tempstr4, 
         @datetime1, @datetime2, @datetime3, @datetime4`,
       );
     // Return success response
@@ -1577,7 +1579,7 @@ const deleteAttriDetailData = async (req, res) => {
   try {
     const pool = await connection.connectToDatabase();
 
-    const deleteQuery = `EXEC sp_attribute_Info_pavun 'D',@company_code,@attributeheader_code, '',@attributedetails_code,'','','',@modified_by,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`;
+    const deleteQuery = `EXEC sp_attribute_Info 'D',@company_code,@attributeheader_code, '',@attributedetails_code,'','',0,'',@modified_by,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`;
     for (let i = 0; i < attributeheader_codesToDelete.length; i++) {
       try {
         await pool
@@ -1643,6 +1645,7 @@ const updattridetData = async (req, res) => {
         .input("attributeheader_name", sql.NVarChar,updatedRow.attributeheader_name)
         .input("attributedetails_name", sql.NVarChar,updatedRow.attributedetails_name)
         .input("descriptions", sql.NVarChar, updatedRow.descriptions)
+        .input("order_no", sql.Int, updatedRow.order_no)
         .input("created_by", sql.NVarChar, updatedRow.created_by)
         .input("modified_by", sql.NVarChar, req.headers["modified-by"])
         .input("tempstr1", sql.NVarChar, updatedRow.tempstr1)
@@ -1653,7 +1656,7 @@ const updattridetData = async (req, res) => {
         .input("datetime2", sql.NVarChar, updatedRow.datetime2)
         .input("datetime3", sql.NVarChar, updatedRow.datetime3)
         .input("datetime4", sql.NVarChar, updatedRow.datetime4)
-        .query(`EXEC sp_attribute_Info_pavun @mode,@company_code, @attributeheader_code, @attributeheader_name,@attributedetails_code, @attributedetails_name, @descriptions, @created_by,@modified_by, @tempstr1, @tempstr2, @tempstr3, @tempstr4, @datetime1, @datetime2, @datetime3, @datetime4`,);
+        .query(`EXEC sp_attribute_Info @mode,@company_code, @attributeheader_code, @attributeheader_name,@attributedetails_code, @attributedetails_name, @descriptions, @order_no, @created_by,@modified_by, @tempstr1, @tempstr2, @tempstr3, @tempstr4, @datetime1, @datetime2, @datetime3, @datetime4`,);
     }
 
     res.status(200).json("Updated data successfully");
@@ -3048,6 +3051,7 @@ const getattributeSearchdata = async (req, res) => {
     attributedetails_code,
     attributedetails_name,
     descriptions,
+    order_no
   } = req.body;
 
   try {
@@ -3063,7 +3067,8 @@ const getattributeSearchdata = async (req, res) => {
       .input("attributedetails_code", sql.NVarChar, attributedetails_code)
       .input("attributedetails_name", sql.NVarChar, attributedetails_name)
       .input("descriptions", sql.NVarChar, descriptions)
-      .query(`EXEC sp_attribute_Info_pavun 'SC',@company_code,@attributeheader_code,'',@attributedetails_code,@attributedetails_name,@descriptions,'','','','','','','','','',''`);
+      .input("order_no", sql.Int, order_no)
+      .query(`EXEC sp_attribute_Info 'SC',@company_code,@attributeheader_code,'',@attributedetails_code,@attributedetails_name,@descriptions,@order_no,'','','','','','','','','',''`);
 
     // Send response
     if (result.recordset.length > 0) {
@@ -3136,7 +3141,7 @@ const gettranstype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'TRANSATION','','','', '','','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'TRANSATION','','','', '',0,'','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -3149,9 +3154,10 @@ const gettranstype = async (req, res) => {
 const getAllNumberseries = async (req, res) => {
   try {
     await connection.connectToDatabase();
-    const result =
-      await sql.query(`EXEC sp_numberseries 'A','','','','',0,0,0,'','','','','',
-                         null,null,null,null,null,null,null,null,''`);
+    const result = await sql.query(
+      `EXEC sp_numberseries_test 'A','','','','',0,0,0,'','','','','','','',
+       null,null,null,null,null,null,null,null,''`
+    );
 
     res.json(result.recordset);
   } catch (err) {
@@ -3160,7 +3166,6 @@ const getAllNumberseries = async (req, res) => {
   }
 };
 
-//ADD DATAS IN Intermediary  DETAILS  TABLE
 const addNumberseries = async (req, res) => {
   const {
     company_code,
@@ -3173,6 +3178,8 @@ const addNumberseries = async (req, res) => {
     comtext,
     number_prefix,
     status,
+    bill_format,
+    code_generation,
     created_by,
     modified_by,
     tempstr1,
@@ -3189,7 +3196,7 @@ const addNumberseries = async (req, res) => {
     pool = await sql.connect(dbConfig);
     const result = await pool
       .request()
-      .input("mode", sql.NVarChar, "I") // Insert mode
+      .input("mode", sql.NVarChar, "I")
       .input("company_code", sql.NVarChar, company_code)
       .input("Screen_Type", sql.NVarChar, Screen_Type)
       .input("Start_Year", sql.Date, Start_Year)
@@ -3200,6 +3207,8 @@ const addNumberseries = async (req, res) => {
       .input("comtext", sql.NVarChar, comtext)
       .input("number_prefix", sql.NVarChar, number_prefix)
       .input("Status", sql.NVarChar, status)
+      .input("bill_format", sql.NVarChar, bill_format)
+      .input("code_generation", sql.NVarChar, code_generation)
       .input("created_by", sql.NVarChar, created_by)
       .input("modified_by", sql.NVarChar, modified_by)
       .input("tempstr1", sql.NVarChar, tempstr1)
@@ -3211,48 +3220,46 @@ const addNumberseries = async (req, res) => {
       .input("datetime3", sql.NVarChar, datetime3)
       .input("datetime4", sql.NVarChar, datetime4)
       .query(
-        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,
-                     @created_by,@modified_by, @tempstr1,@tempstr2,@tempstr3,@tempstr4,@datetime1,@datetime2,@datetime3,@datetime4,''`,
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
+         @created_by,@modified_by,@tempstr1,@tempstr2,@tempstr3,@tempstr4,@datetime1,@datetime2,@datetime3,@datetime4,''`
       );
 
-    // Return success response
     if (result.rowsAffected && result.rowsAffected[0] > 0) {
       return res
         .status(200)
         .json({ success: true, message: "Data inserted successfully" });
     }
+    return res
+      .status(200)
+      .json({ success: true, message: "Data inserted successfully" });
   } catch (err) {
     if (err.class === 16 && err.number === 50000) {
-      // Custom error from the stored procedure
       res.status(400).json({ message: err.message });
     } else {
-      // Handle unexpected errors
       res.status(500).json({ message: err.message || "Internal Server Error" });
     }
   }
 };
 
 const getnumberseriessearchdata = async (req, res) => {
-  const { company_code, Screen_Type } = req.body; // Extract Screen_Type from req.body
+  const { company_code, Screen_Type } = req.body;
 
   try {
-    // Connect to the database
     const pool = await connection.connectToDatabase();
-
-    // Execute the query
     const result = await pool
       .request()
       .input("mode", sql.NVarChar, "SC")
       .input("company_code", sql.NVarChar, company_code)
-      .input("Screen_Type", sql.NVarChar, Screen_Type) // Correct parameter name
-      .query(`EXEC sp_numberseries @mode,@company_code,@Screen_Type,'','',0,0,0,'','','','','',
-                         null,null,null,null,null,null,null,null,''`);
+      .input("Screen_Type", sql.NVarChar, Screen_Type)
+      .query(
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,'','',0,0,0,'','','','','','','',
+         null,null,null,null,null,null,null,null,''`
+      );
 
-    // Send response
     if (result.recordset.length > 0) {
-      res.status(200).json(result.recordset); // 200 OK if data is found
+      res.status(200).json(result.recordset);
     } else {
-      res.status(404).json("Data not found"); // 404 Not Found if no data is found
+      res.status(404).json("Data not found");
     }
   } catch (err) {
     console.error("Error", err);
@@ -3285,6 +3292,8 @@ const saveEditedNumberseriesData = async (req, res) => {
         .input("comtext", updatedRow.comtext)
         .input("number_prefix", updatedRow.number_prefix)
         .input("Status", updatedRow.Status)
+        .input("bill_format", updatedRow.bill_format)
+        .input("code_generation", updatedRow.code_generation)
         .input("created_by", updatedRow.created_by)
         .input("modified_by", sql.NVarChar, req.headers["modified-by"])
         .input("tempstr1", updatedRow.tempstr1)
@@ -3295,9 +3304,11 @@ const saveEditedNumberseriesData = async (req, res) => {
         .input("datetime2", updatedRow.datetime2)
         .input("datetime3", updatedRow.datetime3)
         .input("datetime4", updatedRow.datetime4)
-        .query(`EXEC sp_numberseries @mode, @company_code,@Screen_Type, @Start_Year, @End_Year, @Start_No, @Running_No, @End_No,@comtext,@number_prefix,@Status,
-                                @created_by,@modified_by,@tempstr1, @tempstr2, @tempstr3, @tempstr4, 
-                              @datetime1, @datetime2, @datetime3, @datetime4,''`);
+        .query(
+          `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
+           @created_by,@modified_by,@tempstr1,@tempstr2,@tempstr3,@tempstr4,
+           @datetime1,@datetime2,@datetime3,@datetime4,''`
+        );
     }
 
     res.status(200).json("Edited data saved successfully");
@@ -3351,19 +3362,19 @@ const numberseriesdeleteData = async (req, res) => {
           .input("modified_by", sql.NVarChar, req.headers["modified-by"])
           .input("company_code", sql.NVarChar, req.headers["company_code"])
           .query(
-            `EXEC sp_numberseries 'D',@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','',@modified_by, null,null,null,null,null,null,null,null,''`,
+            `EXEC sp_numberseries_test 'D',@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','',@modified_by,
+             null,null,null,null,null,null,null,null,''`
           );
       } catch (err) {
         if (err.number === 50000) {
-          // Foreign key constraint violation
           res
             .status(400)
             .json(
-              "The number series cannot be deleted due to a link with another record",
+              "The number series cannot be deleted due to a link with another record"
             );
           return;
         } else {
-          throw err; // Rethrow other SQL errors
+          throw err;
         }
       }
     }
@@ -3777,7 +3788,7 @@ const getScreens = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Screens','','','', '','','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Screens','','','', '',0,'','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -3793,7 +3804,7 @@ const getPermissions = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Permissions','','',' ', ' ' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Permissions','','',' ', ' ' ,0, '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -5335,7 +5346,7 @@ const getacctype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'account type','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'account type','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -5466,7 +5477,7 @@ const getofftype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'OfficeType','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'OfficeType','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -5914,7 +5925,7 @@ const getInventoryTransaction = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'InventoryTransacti','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'InventoryTransacti','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -6161,7 +6172,7 @@ const getEmptype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'EmployeeType','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'EmployeeType','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -6297,7 +6308,7 @@ const getCondition = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Condition','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Condition','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -6878,6 +6889,7 @@ const AttributeUpdate = async (req, res) => {
     attributedetails_code,
     attributedetails_name,
     descriptions,
+    order_no,
     created_by,
     modified_by,
   } = req.body;
@@ -6895,9 +6907,10 @@ const AttributeUpdate = async (req, res) => {
       .input("attributedetails_code", sql.NVarChar, attributedetails_code)
       .input("attributedetails_name", sql.NVarChar, attributedetails_name)
       .input("descriptions", sql.NVarChar, descriptions)
+      .input("order_no", sql.Int, order_no)
       .input("created_by", sql.NVarChar, created_by)
       .input("modified_by", sql.NVarChar, modified_by)
-      .query(`EXEC sp_attribute_Info_pavun @mode,@company_code, @attributeheader_code, @attributeheader_name, @attributedetails_code, @attributedetails_name, @descriptions, @created_by,@modified_by, '', '', '', '', '', '', '', ''`);
+      .query(`EXEC sp_attribute_Info @mode,@company_code, @attributeheader_code, @attributeheader_name, @attributedetails_code, @attributedetails_name, @descriptions, @order_no, @created_by,@modified_by, '', '', '', '', '', '', '', ''`);
     res.status(200).json("Updated data successfully");
   } catch (err) {
     console.error("Error", err);
@@ -6917,6 +6930,8 @@ const NumberSeriesUpdate = async (req, res) => {
     text,
     number_prefix,
     Status,
+    bill_format,
+    code_generation,
     created_by,
     modified_by,
   } = req.body;
@@ -6938,10 +6953,14 @@ const NumberSeriesUpdate = async (req, res) => {
       .input("text", sql.NVarChar, text)
       .input("number_prefix", sql.NVarChar, number_prefix)
       .input("Status", sql.NVarChar, Status)
+      .input("bill_format", sql.NVarChar, bill_format)
+      .input("code_generation", sql.NVarChar, code_generation)
       .input("created_by", sql.NVarChar, created_by)
       .input("modified_by", sql.NVarChar, modified_by)
-      .query(`EXEC sp_numberseries @mode, @company_code,@Screen_Type, @Start_Year, @End_Year, @Start_No, @Running_No,@End_No,@text,@number_prefix,
-      @Status,@created_by,@modified_by,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,''`);
+      .query(
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@text,@number_prefix,
+         @Status,@bill_format,@code_generation,@created_by,@modified_by,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,''`
+      );
 
     res.status(200).json("Edited data saved successfully");
   } catch (err) {
@@ -7656,7 +7675,7 @@ const getEvent = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Transactions Event','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Transactions Event','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -9236,7 +9255,7 @@ const getsiblings = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Siblings','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Siblings','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -9252,7 +9271,7 @@ const getkids = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Kids','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Kids','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -9268,7 +9287,7 @@ const getMartial = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Marital Status','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Marital Status','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -9360,7 +9379,7 @@ const getSalaryType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Salary Type','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Salary Type','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -9376,7 +9395,7 @@ const getPayscale = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Payscale','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Payscale','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL");
 
     res.json(result.recordset);
   } catch (err) {
@@ -9422,7 +9441,7 @@ const getLoanID = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'LoanID','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'LoanID','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -9511,7 +9530,7 @@ const getItem = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'product','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'product','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -9924,7 +9943,7 @@ const getDocumentType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'document type','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'document type','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10004,7 +10023,7 @@ const getrelation = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Relationship','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Relationship','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10021,7 +10040,7 @@ const getannoncementtype = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'AnnouncementType','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'AnnouncementType','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error", err);
@@ -10036,7 +10055,7 @@ const getAnnouncementDetail = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'AnnouncementDetail','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'AnnouncementDetail','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error", err);
@@ -10051,7 +10070,7 @@ const getAnnouncement_Msg = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Announcement_Msg','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Announcement_Msg','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error", err);
@@ -10273,7 +10292,7 @@ const getAnnouncement = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Annoucement','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Annoucement','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10368,7 +10387,7 @@ const getcompanyshift = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'ESS_SHIFT','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'ESS_SHIFT','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10592,7 +10611,7 @@ const getOverallTAX = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'tax type','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'tax type','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10698,7 +10717,7 @@ const getInvocieType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Invoice Type','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Invoice Type','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10891,7 +10910,7 @@ const TermsDC = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'TermsConditionDC','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'TermsConditionDC','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10907,7 +10926,7 @@ const TermsQO = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'TermsConditionQO','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'TermsConditionQO','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10923,7 +10942,7 @@ const TermsPO = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'TermsConditionsPO','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'TermsConditionsPO','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -10939,7 +10958,7 @@ const TermsTI = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'TermsConditionTI','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'TermsConditionTI','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11077,7 +11096,7 @@ const getLeaveType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'LeaveType','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'LeaveType','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11093,7 +11112,7 @@ const getSelectSlot = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Select_Slot','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Select_Slot','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11109,7 +11128,7 @@ const getDashBoardType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'DB Type','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'DB Type','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11125,7 +11144,7 @@ const getGST = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'GST','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'GST','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11141,7 +11160,7 @@ const getPartyName = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PartyName','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PartyName','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11157,7 +11176,7 @@ const getGSTReport = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'GF',@company_code,'GSTReport','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'GF',@company_code,'GSTReport','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11603,7 +11622,7 @@ const getType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Type','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Type','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11619,7 +11638,7 @@ const getAccrual = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'AccrualType','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'AccrualType','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11635,7 +11654,7 @@ const getExceedLeave = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Exceed_Leave','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Exceed_Leave','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11651,7 +11670,7 @@ const getLeaveReason = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Leave_Reason','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Leave_Reason','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -11879,7 +11898,7 @@ const getPendingStatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PendingStatus','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PendingStatus','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -12703,7 +12722,7 @@ const getdefCustomer = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'DefaultCust','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'DefaultCust','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -12721,7 +12740,7 @@ const getSalesMode = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'SalesMode','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'SalesMode','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -12739,7 +12758,7 @@ const getPurchaseAnalysis = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Purchase','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Purchase','','','', '' ,0, '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -13070,7 +13089,7 @@ const getTaskstatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Taskstatus','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Taskstatus','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -13204,7 +13223,7 @@ const PendingCustomer = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PendingCustomer','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PendingCustomer','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -13381,7 +13400,7 @@ const getPriority = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PriorityLevel','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PriorityLevel','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -14198,7 +14217,7 @@ const getAnnouncementDuration = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'AnnounceDuration','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'AnnounceDuration','','','', '' ,0, '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error", err);
@@ -14527,6 +14546,25 @@ const UpdateSalaryCriteria = async (req, res) => {
 //code ended by arjun
 
 //code Added by Harish on 07-04-25
+// const GeneratePaySlip = async (req, res) => {
+//   const { month, company_code, employee_id } = req.body;
+//   try {
+//     const pool = await connection.connectToDatabase();
+//     const result = await pool
+//       .request()
+//       .input("mode", sql.NVarChar, "GPS")
+//       .input("month", sql.NVarChar, month)
+//       .input("company_code", sql.NVarChar, company_code)
+//       .input("employee_id", sql.NVarChar, employee_id)
+//       .query(`EXEC sp_payslip @mode,@month,@company_code,@employee_id,''`);
+//     if (result.recordset.length > 0) {
+//       res.status(200).json(result.recordset);
+//     }
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ message: err.message || "Internal Server Error" });
+//   }
+// };
 const GeneratePaySlip = async (req, res) => {
   const { month, company_code, employee_id } = req.body;
   try {
@@ -14537,9 +14575,13 @@ const GeneratePaySlip = async (req, res) => {
       .input("month", sql.NVarChar, month)
       .input("company_code", sql.NVarChar, company_code)
       .input("employee_id", sql.NVarChar, employee_id)
-      .query(`EXEC sp_payslip @mode,@month,@company_code,@employee_id,''`);
-    if (result.recordset.length > 0) {
-      res.status(200).json(result.recordset);
+      .query(`EXEC sp_payslip_test @mode,@month,@company_code,@employee_id,''`);
+    if (result.recordset && result.recordset.length > 0) {
+      return res.status(200).json(result.recordset);
+    } else {
+      return res.status(404).json({
+        message: "No payslip data found for the selected employee and month.",
+      });
     }
   } catch (err) {
     console.error(err);
@@ -14899,7 +14941,7 @@ const getDocument = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'DocumentType','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'DocumentType','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -15075,7 +15117,7 @@ const termsandCondition = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query(`EXEC sp_attribute_Info_pavun 'F',@company_code,'Terms&Conditions','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`,);
+      .query(`EXEC sp_attribute_Info 'F',@company_code,'Terms&Conditions','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`,);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error", err);
@@ -15313,7 +15355,7 @@ const getLockType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Lock_Type','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Lock_Type','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -15558,7 +15600,7 @@ const getPrint = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Print_options','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Print_options','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -15574,7 +15616,7 @@ const getcopies = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Print_copies','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Print_copies','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -15592,7 +15634,7 @@ const WeekOff = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Week_Off','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Week_Off','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error", err);
@@ -15608,7 +15650,7 @@ const GenerateEmployee = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'GenerateEmpId','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'GenerateEmpId','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error", err);
@@ -15927,7 +15969,7 @@ const getLeaveStatus = async (req, res) => {
       .request()
       .input("mode", sql.NVarChar, "F")
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'LeaveStatus','','','', '' ,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'LeaveStatus','','','', '' ,0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -16485,7 +16527,7 @@ const GetPaymentMode = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PaymentMode','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PaymentMode','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -16500,7 +16542,7 @@ const GetPaymentType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PaymentType','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PaymentType','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -16641,7 +16683,7 @@ const getDateRangeCRM = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'DateRange','','','', '','','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'DateRange','','','', '',0,'','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -16659,7 +16701,7 @@ const getDomain = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Domain','','','', '','','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Domain','','','', '',0,'','' , NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -17930,7 +17972,7 @@ const InterviewMode = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'InterviewMode','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'InterviewMode','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -17945,7 +17987,7 @@ const InterviewStatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'InterviewStatus','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'InterviewStatus','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -17960,7 +18002,7 @@ const Recommendation = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Recommendation','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Recommendation','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -18080,7 +18122,7 @@ const getTitle = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Title','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Title','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -18095,7 +18137,7 @@ const getReligion = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Religion','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Religion','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -18110,7 +18152,7 @@ const getNationality = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Nationality','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Nationality','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -18634,7 +18676,7 @@ const getSex = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Sex','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Sex','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -18650,7 +18692,7 @@ const getAccountType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Account Type','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Account Type','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -18665,7 +18707,7 @@ const getBoolean = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Bool','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Bool','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -18682,7 +18724,7 @@ const getEmployeeType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'EmpType','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'EmpType','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -18699,7 +18741,7 @@ const getEmployeeTypeDD = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'EmployeeType','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'EmployeeType','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -20238,7 +20280,7 @@ const getHolidayType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Holiday_Type','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Holiday_Type','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -21909,7 +21951,7 @@ const getVisaType = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Visa Type','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Visa Type','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -22234,7 +22276,7 @@ const getLoanTypes = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Loan Type','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Loan Type','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -22287,7 +22329,7 @@ const getPaymentMethod = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'PaymentMode','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'PaymentMode','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -22367,7 +22409,7 @@ const getPaymentStatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Payment Status','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Payment Status','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -22698,7 +22740,7 @@ const GetLoanStatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Loan Status','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Loan Status','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -22834,7 +22876,7 @@ const getCurrenyCode = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query(`EXEC sp_attribute_Info_pavun 'F',@company_code,'Currency Code','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`,);
+      .query(`EXEC sp_attribute_Info 'F',@company_code,'Currency Code','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`,);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -24534,7 +24576,7 @@ const getRequestStatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Request Status','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Request Status','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -25124,7 +25166,7 @@ const getAllocationStatus = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Allocation Status','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Allocation Status','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -25629,7 +25671,7 @@ const getdocument_type = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'document_type','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'document_type','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -25805,7 +25847,7 @@ const getTransportMode = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'Transport Mode','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'Transport Mode','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -26016,7 +26058,7 @@ const LeaveSummaryDrop = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query(`EXEC sp_attribute_Info_pavun 'F',@company_code,'Leave Summary','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`);
+      .query(`EXEC sp_attribute_Info 'F',@company_code,'Leave Summary','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL`);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -26052,7 +26094,7 @@ const getDateFormat = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'FD',@company_code,'DateFormat','','','', '' ,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'FD',@company_code,'DateFormat','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -26515,7 +26557,7 @@ const getAGESTypes = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'AGES','','','', '','','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'AGES','','','', '',0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
     res.json(result.recordset);
   } catch (err) {
     console.error("Error during update:", err);
@@ -27154,7 +27196,7 @@ const getFEM = async (req, res) => {
     const result = await pool
       .request()
       .input("company_code", sql.NVarChar, company_code)
-      .query("EXEC sp_attribute_Info_pavun 'F',@company_code,'FEM','','','', '' , '','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
+      .query("EXEC sp_attribute_Info 'F',@company_code,'FEM','','','', '' , 0,'','',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",);
 
     res.json(result.recordset);
   } catch (err) {
@@ -27368,7 +27410,7 @@ const getAttributeData = async (req, res) => {
       .input("company_code", sql.NVarChar, company_code)
       .input("attributeheader_code", sql.NVarChar, attributeheader_code)
       .input("attributedetails_code", sql.NVarChar, attributedetails_code)
-      .query(`EXEC sp_attribute_Info_pavun @mode,@company_code,@attributeheader_code,'',@attributedetails_code,'','','','','','','','','','','',''`);
+      .query(`EXEC sp_attribute_Info @mode,@company_code,@attributeheader_code,'',@attributedetails_code,'','',0,'','','','','','','','','',''`);
 
     if (result.recordset.length > 0) {
       res.status(200).json(result.recordset);
@@ -27490,8 +27532,10 @@ const getNumberSeriesData = async (req, res) => {
       .input("Screen_Type", sql.NVarChar, Screen_Type)
       .input("Start_Year", sql.NVarChar, Start_Year)
       .input("End_Year", sql.NVarChar, End_Year)
-      .query(`EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','',
-      null,null,null,null,null,null,null,null,''`);
+      .query(
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','','',
+         null,null,null,null,null,null,null,null,''`
+      );
     if (result.recordset.length > 0) {
       res.status(200).json(result.recordset);
     } else {
@@ -27710,6 +27754,43 @@ const GetLocations = async (req, res) => {
   }
 };
 //code ended by sakthi on  08-08-26
+//code added by sakthi on 12-26-26
+const getBillFormat = async (req, res) => {
+  const { company_code } = req.body;
+  try {
+    const pool = await connection.connectToDatabase();
+    const result = await pool
+      .request()
+      .input("company_code", sql.NVarChar, company_code)
+      .query(
+        "EXEC sp_attribute_Info 'F',@company_code,'Bill Format','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL"
+      );
+
+    res.json(result.recordset);
+  } catch (err) {
+    console.error("Error", err);
+    res.status(500).json({ message: err.message || 'Internal Server Error' });
+  }
+};
+
+const getCodeGenerate = async (req, res) => {
+  const { company_code } = req.body;
+  try {
+    const pool = await connection.connectToDatabase();
+    const result = await pool
+      .request()
+      .input("company_code", sql.NVarChar, company_code)
+      .query(
+        "EXEC sp_attribute_Info 'F',@company_code,'Code Generate','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL"
+      );
+
+    res.json(result.recordset);
+  } catch (err) {
+    console.error("Error", err);
+    res.status(500).json({ message: err.message || 'Internal Server Error' });
+  }
+};
+//code ended by sakthi on 12-26-26
 
 module.exports = {
   login,
@@ -28585,5 +28666,8 @@ module.exports = {
   getDefaultUserCompany,
   userSettingsInsert,
   getUserSettings,
-  GetLocations
+  GetLocations,
+  getBillFormat,
+  getCodeGenerate
+
 };
