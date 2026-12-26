@@ -3154,9 +3154,10 @@ const gettranstype = async (req, res) => {
 const getAllNumberseries = async (req, res) => {
   try {
     await connection.connectToDatabase();
-    const result =
-      await sql.query(`EXEC sp_numberseries 'A','','','','',0,0,0,'','','','','',
-                         null,null,null,null,null,null,null,null,''`);
+    const result = await sql.query(
+      `EXEC sp_numberseries 'A','','','','',0,0,0,'','','','','','','',
+       null,null,null,null,null,null,null,null,''`
+    );
 
     res.json(result.recordset);
   } catch (err) {
@@ -3165,7 +3166,6 @@ const getAllNumberseries = async (req, res) => {
   }
 };
 
-//ADD DATAS IN Intermediary  DETAILS  TABLE
 const addNumberseries = async (req, res) => {
   const {
     company_code,
@@ -3178,6 +3178,8 @@ const addNumberseries = async (req, res) => {
     comtext,
     number_prefix,
     status,
+    bill_format,
+    code_generation,
     created_by,
     modified_by,
     tempstr1,
@@ -3194,7 +3196,7 @@ const addNumberseries = async (req, res) => {
     pool = await sql.connect(dbConfig);
     const result = await pool
       .request()
-      .input("mode", sql.NVarChar, "I") // Insert mode
+      .input("mode", sql.NVarChar, "I")
       .input("company_code", sql.NVarChar, company_code)
       .input("Screen_Type", sql.NVarChar, Screen_Type)
       .input("Start_Year", sql.Date, Start_Year)
@@ -3205,6 +3207,8 @@ const addNumberseries = async (req, res) => {
       .input("comtext", sql.NVarChar, comtext)
       .input("number_prefix", sql.NVarChar, number_prefix)
       .input("Status", sql.NVarChar, status)
+      .input("bill_format", sql.NVarChar, bill_format)
+      .input("code_generation", sql.NVarChar, code_generation)
       .input("created_by", sql.NVarChar, created_by)
       .input("modified_by", sql.NVarChar, modified_by)
       .input("tempstr1", sql.NVarChar, tempstr1)
@@ -3216,48 +3220,46 @@ const addNumberseries = async (req, res) => {
       .input("datetime3", sql.NVarChar, datetime3)
       .input("datetime4", sql.NVarChar, datetime4)
       .query(
-        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,
-                     @created_by,@modified_by, @tempstr1,@tempstr2,@tempstr3,@tempstr4,@datetime1,@datetime2,@datetime3,@datetime4,''`,
+        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
+         @created_by,@modified_by,@tempstr1,@tempstr2,@tempstr3,@tempstr4,@datetime1,@datetime2,@datetime3,@datetime4,''`
       );
 
-    // Return success response
     if (result.rowsAffected && result.rowsAffected[0] > 0) {
       return res
         .status(200)
         .json({ success: true, message: "Data inserted successfully" });
     }
+    return res
+      .status(200)
+      .json({ success: true, message: "Data inserted successfully" });
   } catch (err) {
     if (err.class === 16 && err.number === 50000) {
-      // Custom error from the stored procedure
       res.status(400).json({ message: err.message });
     } else {
-      // Handle unexpected errors
       res.status(500).json({ message: err.message || "Internal Server Error" });
     }
   }
 };
 
 const getnumberseriessearchdata = async (req, res) => {
-  const { company_code, Screen_Type } = req.body; // Extract Screen_Type from req.body
+  const { company_code, Screen_Type } = req.body;
 
   try {
-    // Connect to the database
     const pool = await connection.connectToDatabase();
-
-    // Execute the query
     const result = await pool
       .request()
       .input("mode", sql.NVarChar, "SC")
       .input("company_code", sql.NVarChar, company_code)
-      .input("Screen_Type", sql.NVarChar, Screen_Type) // Correct parameter name
-      .query(`EXEC sp_numberseries @mode,@company_code,@Screen_Type,'','',0,0,0,'','','','','',
-                         null,null,null,null,null,null,null,null,''`);
+      .input("Screen_Type", sql.NVarChar, Screen_Type)
+      .query(
+        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,'','',0,0,0,'','','','','','','',
+         null,null,null,null,null,null,null,null,''`
+      );
 
-    // Send response
     if (result.recordset.length > 0) {
-      res.status(200).json(result.recordset); // 200 OK if data is found
+      res.status(200).json(result.recordset);
     } else {
-      res.status(404).json("Data not found"); // 404 Not Found if no data is found
+      res.status(404).json("Data not found");
     }
   } catch (err) {
     console.error("Error", err);
@@ -3290,6 +3292,8 @@ const saveEditedNumberseriesData = async (req, res) => {
         .input("comtext", updatedRow.comtext)
         .input("number_prefix", updatedRow.number_prefix)
         .input("Status", updatedRow.Status)
+        .input("bill_format", updatedRow.bill_format)
+        .input("code_generation", updatedRow.code_generation)
         .input("created_by", updatedRow.created_by)
         .input("modified_by", sql.NVarChar, req.headers["modified-by"])
         .input("tempstr1", updatedRow.tempstr1)
@@ -3300,9 +3304,11 @@ const saveEditedNumberseriesData = async (req, res) => {
         .input("datetime2", updatedRow.datetime2)
         .input("datetime3", updatedRow.datetime3)
         .input("datetime4", updatedRow.datetime4)
-        .query(`EXEC sp_numberseries @mode, @company_code,@Screen_Type, @Start_Year, @End_Year, @Start_No, @Running_No, @End_No,@comtext,@number_prefix,@Status,
-                                @created_by,@modified_by,@tempstr1, @tempstr2, @tempstr3, @tempstr4, 
-                              @datetime1, @datetime2, @datetime3, @datetime4,''`);
+        .query(
+          `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
+           @created_by,@modified_by,@tempstr1,@tempstr2,@tempstr3,@tempstr4,
+           @datetime1,@datetime2,@datetime3,@datetime4,''`
+        );
     }
 
     res.status(200).json("Edited data saved successfully");
@@ -3356,19 +3362,19 @@ const numberseriesdeleteData = async (req, res) => {
           .input("modified_by", sql.NVarChar, req.headers["modified-by"])
           .input("company_code", sql.NVarChar, req.headers["company_code"])
           .query(
-            `EXEC sp_numberseries 'D',@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','',@modified_by, null,null,null,null,null,null,null,null,''`,
+            `EXEC sp_numberseries 'D',@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','',@modified_by,
+             null,null,null,null,null,null,null,null,''`
           );
       } catch (err) {
         if (err.number === 50000) {
-          // Foreign key constraint violation
           res
             .status(400)
             .json(
-              "The number series cannot be deleted due to a link with another record",
+              "The number series cannot be deleted due to a link with another record"
             );
           return;
         } else {
-          throw err; // Rethrow other SQL errors
+          throw err;
         }
       }
     }
@@ -6924,6 +6930,8 @@ const NumberSeriesUpdate = async (req, res) => {
     text,
     number_prefix,
     Status,
+    bill_format,
+    code_generation,
     created_by,
     modified_by,
   } = req.body;
@@ -6945,10 +6953,14 @@ const NumberSeriesUpdate = async (req, res) => {
       .input("text", sql.NVarChar, text)
       .input("number_prefix", sql.NVarChar, number_prefix)
       .input("Status", sql.NVarChar, Status)
+      .input("bill_format", sql.NVarChar, bill_format)
+      .input("code_generation", sql.NVarChar, code_generation)
       .input("created_by", sql.NVarChar, created_by)
       .input("modified_by", sql.NVarChar, modified_by)
-      .query(`EXEC sp_numberseries @mode, @company_code,@Screen_Type, @Start_Year, @End_Year, @Start_No, @Running_No,@End_No,@text,@number_prefix,
-      @Status,@created_by,@modified_by,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,''`);
+      .query(
+        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@text,@number_prefix,
+         @Status,@bill_format,@code_generation,@created_by,@modified_by,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,''`
+      );
 
     res.status(200).json("Edited data saved successfully");
   } catch (err) {
@@ -27520,8 +27532,10 @@ const getNumberSeriesData = async (req, res) => {
       .input("Screen_Type", sql.NVarChar, Screen_Type)
       .input("Start_Year", sql.NVarChar, Start_Year)
       .input("End_Year", sql.NVarChar, End_Year)
-      .query(`EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','',
-      null,null,null,null,null,null,null,null,''`);
+      .query(
+        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','','',
+         null,null,null,null,null,null,null,null,''`
+      );
     if (result.recordset.length > 0) {
       res.status(200).json(result.recordset);
     } else {
@@ -27740,6 +27754,43 @@ const GetLocations = async (req, res) => {
   }
 };
 //code ended by sakthi on  08-08-26
+//code added by sakthi on 12-26-26
+const getBillFormat = async (req, res) => {
+  const { company_code } = req.body;
+  try {
+    const pool = await connection.connectToDatabase();
+    const result = await pool
+      .request()
+      .input("company_code", sql.NVarChar, company_code)
+      .query(
+        "EXEC sp_attribute_Info 'F',@company_code,'Bill Format','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL"
+      );
+
+    res.json(result.recordset);
+  } catch (err) {
+    console.error("Error", err);
+    res.status(500).json({ message: err.message || 'Internal Server Error' });
+  }
+};
+
+const getCodeGenerate = async (req, res) => {
+  const { company_code } = req.body;
+  try {
+    const pool = await connection.connectToDatabase();
+    const result = await pool
+      .request()
+      .input("company_code", sql.NVarChar, company_code)
+      .query(
+        "EXEC sp_attribute_Info 'F',@company_code,'Code Generate','','','', '' ,0,'','', NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL"
+      );
+
+    res.json(result.recordset);
+  } catch (err) {
+    console.error("Error", err);
+    res.status(500).json({ message: err.message || 'Internal Server Error' });
+  }
+};
+//code ended by sakthi on 12-26-26
 
 module.exports = {
   login,
@@ -28615,5 +28666,8 @@ module.exports = {
   getDefaultUserCompany,
   userSettingsInsert,
   getUserSettings,
-  GetLocations
+  GetLocations,
+  getBillFormat,
+  getCodeGenerate
+
 };

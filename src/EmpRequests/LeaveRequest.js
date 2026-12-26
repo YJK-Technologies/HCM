@@ -746,6 +746,7 @@ const LeaveRequestPage = () => {
           body: JSON.stringify({
             EmployeeId: sessionStorage.getItem("selectedUserCode"),
             CompanyCode: sessionStorage.getItem("selectedCompanyCode"),
+            Location_Code: sessionStorage.getItem('selectedLocationCode'),
           }),
         });
 
