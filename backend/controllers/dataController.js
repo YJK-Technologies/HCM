@@ -14546,25 +14546,6 @@ const UpdateSalaryCriteria = async (req, res) => {
 //code ended by arjun
 
 //code Added by Harish on 07-04-25
-// const GeneratePaySlip = async (req, res) => {
-//   const { month, company_code, employee_id } = req.body;
-//   try {
-//     const pool = await connection.connectToDatabase();
-//     const result = await pool
-//       .request()
-//       .input("mode", sql.NVarChar, "GPS")
-//       .input("month", sql.NVarChar, month)
-//       .input("company_code", sql.NVarChar, company_code)
-//       .input("employee_id", sql.NVarChar, employee_id)
-//       .query(`EXEC sp_payslip @mode,@month,@company_code,@employee_id,''`);
-//     if (result.recordset.length > 0) {
-//       res.status(200).json(result.recordset);
-//     }
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: err.message || "Internal Server Error" });
-//   }
-// };
 const GeneratePaySlip = async (req, res) => {
   const { month, company_code, employee_id } = req.body;
   try {
@@ -14575,19 +14556,38 @@ const GeneratePaySlip = async (req, res) => {
       .input("month", sql.NVarChar, month)
       .input("company_code", sql.NVarChar, company_code)
       .input("employee_id", sql.NVarChar, employee_id)
-      .query(`EXEC sp_payslip_test @mode,@month,@company_code,@employee_id,''`);
-    if (result.recordset && result.recordset.length > 0) {
-      return res.status(200).json(result.recordset);
-    } else {
-      return res.status(404).json({
-        message: "No payslip data found for the selected employee and month.",
-      });
+      .query(`EXEC sp_payslip @mode,@month,@company_code,@employee_id,''`);
+    if (result.recordset.length > 0) {
+      res.status(200).json(result.recordset);
     }
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: err.message || "Internal Server Error" });
   }
 };
+// const GeneratePaySlip = async (req, res) => {
+//   const { month, company_code, employee_id } = req.body;
+//   try {
+//     const pool = await connection.connectToDatabase();
+//     const result = await pool
+//       .request()
+//       .input("mode", sql.NVarChar, "GPS")
+//       .input("month", sql.NVarChar, month)
+//       .input("company_code", sql.NVarChar, company_code)
+//       .input("employee_id", sql.NVarChar, employee_id)
+//       .query(`EXEC sp_payslip_test @mode,@month,@company_code,@employee_id,''`);
+//     if (result.recordset && result.recordset.length > 0) {
+//       return res.status(200).json(result.recordset);
+//     } else {
+//       return res.status(404).json({
+//         message: "No payslip data found for the selected employee and month.",
+//       });
+//     }
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ message: err.message || "Internal Server Error" });
+//   }
+// };
 
 const GetPaysllipSC = async (req, res) => {
   const { Employeeid, company_code, Location_Code, SalaryDate } = req.body;
