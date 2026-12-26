@@ -3155,7 +3155,7 @@ const getAllNumberseries = async (req, res) => {
   try {
     await connection.connectToDatabase();
     const result = await sql.query(
-      `EXEC sp_numberseries 'A','','','','',0,0,0,'','','','','','','',
+      `EXEC sp_numberseries_test 'A','','','','',0,0,0,'','','','','','','',
        null,null,null,null,null,null,null,null,''`
     );
 
@@ -3220,7 +3220,7 @@ const addNumberseries = async (req, res) => {
       .input("datetime3", sql.NVarChar, datetime3)
       .input("datetime4", sql.NVarChar, datetime4)
       .query(
-        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
          @created_by,@modified_by,@tempstr1,@tempstr2,@tempstr3,@tempstr4,@datetime1,@datetime2,@datetime3,@datetime4,''`
       );
 
@@ -3252,7 +3252,7 @@ const getnumberseriessearchdata = async (req, res) => {
       .input("company_code", sql.NVarChar, company_code)
       .input("Screen_Type", sql.NVarChar, Screen_Type)
       .query(
-        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,'','',0,0,0,'','','','','','','',
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,'','',0,0,0,'','','','','','','',
          null,null,null,null,null,null,null,null,''`
       );
 
@@ -3305,7 +3305,7 @@ const saveEditedNumberseriesData = async (req, res) => {
         .input("datetime3", updatedRow.datetime3)
         .input("datetime4", updatedRow.datetime4)
         .query(
-          `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
+          `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@comtext,@number_prefix,@Status,@bill_format,@code_generation,
            @created_by,@modified_by,@tempstr1,@tempstr2,@tempstr3,@tempstr4,
            @datetime1,@datetime2,@datetime3,@datetime4,''`
         );
@@ -3362,7 +3362,7 @@ const numberseriesdeleteData = async (req, res) => {
           .input("modified_by", sql.NVarChar, req.headers["modified-by"])
           .input("company_code", sql.NVarChar, req.headers["company_code"])
           .query(
-            `EXEC sp_numberseries 'D',@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','',@modified_by,
+            `EXEC sp_numberseries_test 'D',@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','',@modified_by,
              null,null,null,null,null,null,null,null,''`
           );
       } catch (err) {
@@ -6958,7 +6958,7 @@ const NumberSeriesUpdate = async (req, res) => {
       .input("created_by", sql.NVarChar, created_by)
       .input("modified_by", sql.NVarChar, modified_by)
       .query(
-        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@text,@number_prefix,
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,@Start_No,@Running_No,@End_No,@text,@number_prefix,
          @Status,@bill_format,@code_generation,@created_by,@modified_by,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,''`
       );
 
@@ -27533,7 +27533,7 @@ const getNumberSeriesData = async (req, res) => {
       .input("Start_Year", sql.NVarChar, Start_Year)
       .input("End_Year", sql.NVarChar, End_Year)
       .query(
-        `EXEC sp_numberseries @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','','',
+        `EXEC sp_numberseries_test @mode,@company_code,@Screen_Type,@Start_Year,@End_Year,0,0,0,'','','','','','','',
          null,null,null,null,null,null,null,null,''`
       );
     if (result.recordset.length > 0) {
