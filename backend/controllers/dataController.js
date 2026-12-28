@@ -14547,7 +14547,7 @@ const UpdateSalaryCriteria = async (req, res) => {
 
 //code Added by Harish on 07-04-25
 const GeneratePaySlip = async (req, res) => {
-  const { month, company_code, employee_id } = req.body;
+  const { month, company_code, employee_id, Location_Code } = req.body;
   try {
     const pool = await connection.connectToDatabase();
     const result = await pool
@@ -14555,8 +14555,9 @@ const GeneratePaySlip = async (req, res) => {
       .input("mode", sql.NVarChar, "GPS")
       .input("month", sql.NVarChar, month)
       .input("company_code", sql.NVarChar, company_code)
+      .input("Location_Code", sql.NVarChar, Location_Code)
       .input("employee_id", sql.NVarChar, employee_id)
-      .query(`EXEC sp_payslip @mode,@month,@company_code,@employee_id,''`);
+      .query(`EXEC sp_payslip_sakthi @mode,@month,@company_code,@employee_id,'',@Location_Code`);
     if (result.recordset.length > 0) {
       res.status(200).json(result.recordset);
     }
@@ -14712,9 +14713,48 @@ const GetPaysllipTemplate = async (req, res) => {
 //code ended by kathir on 09-04-25
 
 //code added by pavun on 11-04-25
+// const sendPayslipEmails = async (req, res) => {
+//   const { SalaryMonth, payslips } = req.body;
+//   const baseFolder = path.resolve(`D:/Payslip/${SalaryMonth}`);
+
+//   try {
+//     for (const slip of payslips) {
+//       const fileName = `${slip.EmployeeId}_${slip.company_code}_Payslip_${SalaryMonth}.pdf`;
+//       const filePath = path.join(baseFolder, fileName);
+
+//       if (!fs.existsSync(filePath)) {
+//         console.warn(`File not found: ${filePath}`);
+//         continue;
+//       }
+
+//       const mailOptions = {
+//         from: "alert@yjktechnologies.com",
+//         to: slip.mail_id, // each employee gets their email
+//         cc: ["sakthiganesh.j@yjktechnologies.com", "jk@yjktechnologies.com"], // this person is always copied
+//         subject: "Your Payslip",
+//         text: `Dear ${slip.employeename},\n\nPlease find attached your payslip for ${SalaryMonth}.`,
+//         attachments: [{ filename: fileName, path: filePath }],
+//       };
+
+//       await transporter.sendMail(mailOptions);
+//     }
+
+//     res.status(200).json({ message: "Payslips emailed successfully" });
+//   } catch (err) {
+//     console.error("Email error:", err);
+//     res.status(500).json({ message: err.message });
+//   }
+// };
 const sendPayslipEmails = async (req, res) => {
   const { SalaryMonth, payslips } = req.body;
+
+  if (!SalaryMonth || !Array.isArray(payslips) || payslips.length === 0) {
+    return res.status(400).json({ message: "SalaryMonth or payslips data is missing" });
+  }
+
   const baseFolder = path.resolve(`D:/Payslip/${SalaryMonth}`);
+  const failedEmails = [];
+  let sentCount = 0;
 
   try {
     for (const slip of payslips) {
@@ -14723,22 +14763,46 @@ const sendPayslipEmails = async (req, res) => {
 
       if (!fs.existsSync(filePath)) {
         console.warn(`File not found: ${filePath}`);
+        failedEmails.push({ EmployeeId: slip.EmployeeId, reason: "PDF file not found" });
+        continue;
+      }
+
+      // mail_id illana crash aagama skip pannum
+      if (!slip.mail_id || !slip.mail_id.trim()) {
+        console.warn(`Missing email for EmployeeId: ${slip.EmployeeId}`);
+        failedEmails.push({ EmployeeId: slip.EmployeeId, reason: "Missing mail_id" });
         continue;
       }
 
       const mailOptions = {
         from: "alert@yjktechnologies.com",
-        to: slip.mail_id, // each employee gets their email
-        cc: ["saraswathi.pv@yjktechnologies.com", "jk@yjktechnologies.com"], // this person is always copied
+        to: slip.mail_id.trim(),
+        cc: ["sakthiganesh.j@yjktechnologies.com", "jk@yjktechnologies.com"],
         subject: "Your Payslip",
         text: `Dear ${slip.employeename},\n\nPlease find attached your payslip for ${SalaryMonth}.`,
         attachments: [{ filename: fileName, path: filePath }],
       };
 
-      await transporter.sendMail(mailOptions);
+      try {
+        await transporter.sendMail(mailOptions);
+        sentCount++;
+      } catch (mailErr) {
+        console.error(`Failed for ${slip.EmployeeId} (${slip.mail_id}):`, mailErr.message);
+        failedEmails.push({ EmployeeId: slip.EmployeeId, reason: mailErr.message });
+      }
     }
 
-    res.status(200).json({ message: "Payslips emailed successfully" });
+    if (sentCount === 0 && failedEmails.length > 0) {
+      return res.status(500).json({
+        message: `Failed to send emails: ${failedEmails[0].reason}`,
+        failedEmails,
+      });
+    }
+
+    res.status(200).json({
+      message: `Payslips emailed successfully (${sentCount} sent, ${failedEmails.length} failed)`,
+      failedEmails,
+    });
   } catch (err) {
     console.error("Email error:", err);
     res.status(500).json({ message: err.message });
