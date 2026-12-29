@@ -14545,7 +14545,7 @@ const UpdateSalaryCriteria = async (req, res) => {
 };
 //code ended by arjun
 
-//code Added by Harish on 07-04-25
+// code Added by Harish on 07-04-25
 const GeneratePaySlip = async (req, res) => {
   const { month, company_code, employee_id, Location_Code } = req.body;
   try {

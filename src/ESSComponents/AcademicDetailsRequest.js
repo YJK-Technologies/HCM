@@ -850,8 +850,9 @@ function Input({ }) {
                       )
                     }
                   />
-                  <label className={`exp-form-labels ${error && !member.selectRepManager ? "text-danger" : ""}`}>
-                    Reporting Manager<span className="text-danger">*</span></label>
+                  <label className={`floating-label ${error && !member.selectRepManager ? "text-danger" : ""}`}>
+                    Reporting Manager<span className="text-danger">*</span>
+                  </label>
                 </div>
               </div>
 
