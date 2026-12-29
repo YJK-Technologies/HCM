@@ -14556,7 +14556,7 @@ const GeneratePaySlip = async (req, res) => {
       .input("month", sql.NVarChar, month)
       .input("company_code", sql.NVarChar, company_code)
       .input("Location_Code", sql.NVarChar, Location_Code)
-      .input("employee_id", sql.NVarChar, employee_id)
+      .input("employee_id", sql.NVarChar(sql.MAX), employee_id)
       .query(`EXEC sp_payslip_sakthi @mode,@month,@company_code,@employee_id,'',@Location_Code`);
     if (result.recordset.length > 0) {
       res.status(200).json(result.recordset);

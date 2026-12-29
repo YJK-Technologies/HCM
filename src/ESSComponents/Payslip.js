@@ -201,9 +201,25 @@ function Input({}) {
       : []),
   ];
 
-  const handleChangeUser = (selectedUser) => {
-    setSelectedEmployeeID(selectedUser);
-    setemployeeID(selectedUser ? selectedUser.value : "");
+  const handleChangeUser = (selectedOptions, actionMeta) => {
+  if (!selectedOptions || selectedOptions.length === 0) {
+    setSelectedEmployeeID([]);
+    setemployeeID("");
+    return;
+  }
+
+  // User ippo dhaan "All" click pannirundha, "All" mattum select aagum
+  if (actionMeta?.option?.value === "All") {
+    const allOption = selectedOptions.find((opt) => opt.value === "All");
+    setSelectedEmployeeID(allOption ? [allOption] : []);
+    setemployeeID("All");
+    return;
+  }
+
+  // Specific employees select panna, "All"-a remove pannitu comma-separated string set pannum
+  const filtered = selectedOptions.filter((opt) => opt.value !== "All");
+  setSelectedEmployeeID(filtered);
+  setemployeeID(filtered.map((opt) => opt.value).join(","));
   };
 
   // useEffect(() => {
@@ -239,9 +255,9 @@ function Input({}) {
         const val = await response.json();
         setUserDrop(val);
 
-        const defaultOption = { value: "All", label: "All" };
+        const defaultOption = [{ value: "All", label: "All" }];
         setSelectedEmployeeID(defaultOption);
-        setemployeeID(defaultOption.value);
+        setemployeeID("All");
       } catch (error) {
         console.error("Error fetching user data:", error);
       }
@@ -301,78 +317,82 @@ function Input({}) {
   // };
 
   const handleGeneratePayslip = async (e) => {
-    try {
-      if (!SalaryDate) {
-        setError(true);
-        toast.warning("Error: Missing Required Fields");
-        return;
-      }
-      e.preventDefault();
-      setError(false);
-      setIsLoading(true);
+  try {
+    const selectedEmpIds = Array.isArray(selectedUser)
+      ? selectedUser.map((opt) => opt.value).join(",")
+      : selectedUser?.value || "";
 
-      const data = {
-        month: SalaryDate,
-        employee_id: employeeID,
-        company_code: sessionStorage.getItem("selectedCompanyCode"),
-        Location_Code: sessionStorage.getItem('selectedLocationCode'),
-      };
-
-      const response = await fetch(`${config.apiBaseUrl}/GeneratePaySlip`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (response.ok) {
-        const payslipData = await response.json();
-        for (const payslip of payslipData) {
-          await generatePDF(payslip);
-        }
-
-        const salaryMonthFromData =
-          payslipData.length > 0 ? payslipData[0].SalaryMonth : null;
-
-        Swal.fire({
-          title: "Send Payslip Email?",
-          text: "Do you want to send the payslips via email now?",
-          icon: "question",
-          showCancelButton: true,
-          confirmButtonText: "Yes, send it!",
-          cancelButtonText: "No, maybe later",
-        }).then(async (result) => {
-          if (result.isConfirmed) {
-            const emailRes = await fetch(
-              `${config.apiBaseUrl}/sendPayslipEmails`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  SalaryMonth: salaryMonthFromData,
-                  payslips: payslipData,
-                  employee_id: employeeID,
-                }),
-              },
-            );
-
-            const emailData = await emailRes.json();
-            if (emailRes.ok) {
-              toast.success(emailData.message || "Payslips emailed successfully.");
-            } else {
-              toast.error(emailData.message || "Failed to send payslip emails.");
-            }
-          }
-        });
-      } else {
-        const errorResponse = await response.json();
-        toast.warning(errorResponse.message);
-      }
-    } catch (error) {
-      toast.error("Error: " + error.message);
-    } finally {
-      setIsLoading(false);
+    if (!SalaryDate || !selectedEmpIds) {
+      setError(true);
+      toast.warning("Error: Missing Required Fields");
+      return;
     }
-  };
+    e.preventDefault();
+    setError(false);
+    setIsLoading(true);
+
+    const data = {
+      month: SalaryDate,
+      employee_id: selectedEmpIds,
+      company_code: sessionStorage.getItem("selectedCompanyCode"),
+      Location_Code: sessionStorage.getItem("selectedLocationCode"),
+    };
+
+    const response = await fetch(`${config.apiBaseUrl}/GeneratePaySlip`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    if (response.ok) {
+      const payslipData = await response.json();
+      for (const payslip of payslipData) {
+        await generatePDF(payslip);
+      }
+
+      const salaryMonthFromData =
+        payslipData.length > 0 ? payslipData[0].SalaryMonth : null;
+
+      Swal.fire({
+        title: "Send Payslip Email?",
+        text: "Do you want to send the payslips via email now?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Yes, send it!",
+        cancelButtonText: "No, maybe later",
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          const emailRes = await fetch(
+            `${config.apiBaseUrl}/sendPayslipEmails`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                SalaryMonth: salaryMonthFromData,
+                payslips: payslipData,
+                employee_id: selectedEmpIds,
+              }),
+            },
+          );
+
+          const emailData = await emailRes.json();
+          if (emailRes.ok) {
+            toast.success(emailData.message || "Payslips emailed successfully.");
+          } else {
+            toast.error(emailData.message || "Failed to send payslip emails.");
+          }
+        }
+      });
+    } else {
+      const errorResponse = await response.json();
+      toast.warning(errorResponse.message);
+    }
+  } catch (error) {
+    toast.error("Error: " + error.message);
+  } finally {
+    setIsLoading(false);
+  }
+};
 
   const handleSendPayslipEmail = async () => {
     try {
@@ -421,17 +441,25 @@ function Input({}) {
 
           <div className="shadow-lg p-3 bg-light rounded mt-2 container-form-box">
             <div className="row g-3">
-              {/* Repeat the same block here or extract to a function if needed */}
-              <div className="col-md-2">
-                <div className={`inputGroup selectGroup 
-                  ${selectedUser ? "has-value" : ""} 
-                  ${isSelectedUser ? "is-focused" : ""}`}
+              <div className="col-md-4">
+                <div
+                  className={`inputGroup selectGroup 
+                    ${selectedUser && selectedUser.length > 0 ? "has-value" : ""} 
+                    ${isSelectedUser ? "is-focused" : ""}`}
                   title="Please Select the Employee ID"
+                  onWheel={(e) => {
+                    const valueContainer = e.currentTarget.querySelector(".react-select__value-container");
+                    if (valueContainer && valueContainer.scrollWidth > valueContainer.clientWidth) {
+                      e.preventDefault();
+                      valueContainer.scrollLeft += e.deltaY;
+                    }
+                  }}
                 >
                   <Select
                     id="cno"
-                    type="text"
+                    isMulti
                     isClearable
+                    closeMenuOnSelect={false}
                     classNamePrefix="react-select"
                     placeholder=" "
                     onFocus={() => setIsSelectedUser(true)}
@@ -441,14 +469,30 @@ function Input({}) {
                     onChange={handleChangeUser}
                     value={selectedUser}
                     options={filteredOptionUser}
+                    styles={{
+                      valueContainer: (base) => ({
+                        ...base,
+                        flexWrap: "nowrap",
+                        overflowX: "auto",
+                        overflowY: "hidden",
+                        scrollbarWidth: "none", // Firefox-la scrollbar hide panna
+                      }),
+                      multiValue: (base) => ({
+                        ...base,
+                        flexShrink: 0, // Chips squeeze aagama irukka
+                      }),
+                    }}
                   />
-                  <label for="state" className={`floating-label ${error && !employeeID ? "text-danger" : ""}`} >
+                  <label
+                    htmlFor="cno"
+                    className={`floating-label ${error && !employeeID ? "text-danger" : ""}`}
+                  >
                     Employee ID<span className="text-danger">*</span>
                   </label>
                 </div>
               </div>
 
-              <div className="col-md-2">
+              <div className="col-md-3">
                 <div className="inputGroup">
                   <input
                     id="SalaryDate"
