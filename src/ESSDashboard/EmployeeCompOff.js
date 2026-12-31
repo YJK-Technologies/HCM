@@ -18,6 +18,9 @@ const EmployeeCompOff = () => {
     const [HolidayName, setHolidayName] = useState("");
     const [ToDate, setToDate] = useState("");
     const [Reason, setReason] = useState("");
+    const [empDrop, setEmpDrop] = useState([]);
+    const [isResponsibleFocus, setIsResponsibleFocus] = useState(false);
+    const [selectedReponsablePerson, setselectedReponsablePerson] = useState('');
     const [AlternativeReponsablePerson, setReasponsiblePerson] = useState("");
     const [ReportingManager, setReportingManager] = useState("");
     const navigate = useNavigate();
@@ -28,6 +31,30 @@ const EmployeeCompOff = () => {
     const [loading, setLoading] = useState(false);
     const [isSelectManager, setIsSelectManager] = useState(false);
     const location = useLocation();
+    const Location_Code = sessionStorage.getItem('selectedLocationCode')
+
+    useEffect(() => {
+        const fetchUserData = async () => {
+            try {
+                const response = await fetch(`${config.apiBaseUrl}/getEmployeeId`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ company_code: sessionStorage.getItem('selectedCompanyCode'), 
+                    Location_Code })
+                });
+              
+                const val = await response.json();
+                setEmpDrop(val);
+              
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+            }
+        };
+      
+        fetchUserData();
+    }, []);
 
     useEffect(() => {
         if (location.state) {
@@ -156,6 +183,18 @@ const EmployeeCompOff = () => {
         setReportingManager(selectedOption ? selectedOption.value : '');
     };
 
+    const filteredOptionResponsible = Array.isArray(empDrop)
+    ? empDrop.map((option) => ({
+        value: option.EmployeeId,
+        label: `${option.EmployeeId} - ${option.First_Name}`,
+      }))
+    : [];
+  
+    const handleChangeResponsible = (selectedOption) => {
+          setselectedReponsablePerson(selectedOption);
+          setReasponsiblePerson(selectedOption ? selectedOption.value : "");
+  };
+
     return (
         <div className="container-fluid Topnav-screen">
             <div className="shadow-lg p-1 bg-light rounded main-header-box">
@@ -278,19 +317,24 @@ const EmployeeCompOff = () => {
                     </div>
 
                     <div className="col-md-6">
-                        <div className="inputGroup">
-                            <input
-                                type="text"
-                                className="exp-input-field form-control"
-                                value={AlternativeReponsablePerson}
-                                onChange={(e) => setReasponsiblePerson(e.target.value)}
-                                placeholder=" "
-                                autoComplete="off"
-                            />
-                            <label className={`exp-form-labels`}>
-                                Responsible Person
-                            </label>
-                        </div>
+                      <div
+                        className={`inputGroup selectGroup 
+                          ${selectedReponsablePerson ? "has-value" : ""} 
+                          ${isResponsibleFocus ? "is-focused" : ""}`}
+                        title="Please Select the Responsible Person"
+                      >
+                        <Select
+                          value={selectedReponsablePerson}
+                          options={filteredOptionResponsible}
+                          onChange={handleChangeResponsible}
+                          placeholder=" "
+                          onFocus={() => setIsResponsibleFocus(true)}
+                          onBlur={() => setIsResponsibleFocus(false)}
+                          classNamePrefix="react-select"
+                          isClearable
+                        />
+                        <label className="floating-label">Responsible Person</label>
+                      </div>
                     </div>
 
                     <div class="col-12">

@@ -1999,7 +1999,7 @@ function ManualEmployeeInfo({ }) {
             </div>
           </div>
 
-          <div className="col-md-2">
+          {/* <div className="col-md-2">
             <div className="inputGroup">
               <input
                 id="passportNo"
@@ -2080,7 +2080,7 @@ function ManualEmployeeInfo({ }) {
                 Other ID No
               </label>
             </div>
-          </div>
+          </div> */}
 
           <div className="col-md-2">
             <div className="inputGroup">
@@ -2092,7 +2092,7 @@ function ManualEmployeeInfo({ }) {
                 placeholder=""
                 value={purpose}
                 onChange={(e) => setpurpose(e.target.value)}
-                maxLength={30}
+                // maxLength={30}
                 autoComplete="off"
               />
               <label htmlFor="passportNo" className="exp-form-labels">
