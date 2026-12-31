@@ -34,7 +34,9 @@ function Input({ }) {
       ],
     },
   ]);
-  const [EmployeeId, setEmployeeId] = useState("");
+  const [EmployeeId, setEmployeeId] = useState(
+    sessionStorage.getItem("selectedUserCode") || ""
+  );
   const [error, setError] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [document, setDocument] = useState("");
