@@ -69,10 +69,10 @@ function EmployeeAssets({ }) {
   const EmployeeID = sessionStorage.getItem("selectedUserCode");
 
   useEffect(() => {
-    if (AssetIDDrop.length > 0 ) {
+    if (AssetIDDrop.length > 0 && Managerdrop.length > 0 && EmployeeID) {
       handleEmployeeAssets(EmployeeID);
     }
-  }, [AssetIDDrop]);
+  }, [AssetIDDrop, Managerdrop, EmployeeID]);
 
   const AcademicDet = () => {
     navigate("/AcademicDetReq");
@@ -130,29 +130,31 @@ function EmployeeAssets({ }) {
 
   const addRow = (relation) => {
     setAssetvalue((prev) =>
-      prev.map((item) =>
-        item.relation === relation
-          ? {
-            ...item,
-            members: [
-              ...item.members,
-              {
-                AssetID: "",
-                AllocationDate: "",
-                ExpectedReturnDate: "",
-                ActualReturnDate: "",
-                AllocationStatus: "",
-                ConditionAtIssue: "",
-                ConditionAtReturn: "",
-                ApprovedBy: "",
-                Remarks: "",
-                RepManager: "",
-                selectRepManager: null,
-              },
-            ],
-          }
-          : item,
-      ),
+      prev.map((item) => {
+        if (item.relation !== relation) return item;
+
+        const firstMember = item.members[0] || {};
+
+        return {
+          ...item,
+          members: [
+            ...item.members,
+            {
+              AssetID: "",
+              AllocationDate: "",
+              ExpectedReturnDate: "",
+              ActualReturnDate: "",
+              AllocationStatus: "",
+              ConditionAtIssue: "",
+              ConditionAtReturn: "",
+              ApprovedBy: "",
+              Remarks: "",
+              RepManager: firstMember.RepManager || "",
+              selectRepManager: firstMember.selectRepManager || null,
+            },
+          ],
+        };
+      })
     );
   };
 
@@ -253,8 +255,7 @@ function EmployeeAssets({ }) {
         if (
           !member.AssetID ||
           !member.ExpectedReturnDate ||
-          !member.selectRepManager ||
-          !member.selectedStatus
+          !member.selectRepManager
         ) {
           setError(true);
           toast.warning("Please fill all required fields");
@@ -503,8 +504,8 @@ function EmployeeAssets({ }) {
               RepManager: item.RepManager || "",
               selectRepManager: item.RepManager
                 ? filteredOptionManager.find(
-                  (opt) => opt.value === item.RepManager,
-                )
+                    (opt) => opt.value === item.RepManager
+                  ) || null
                 : null,
             })),
           },

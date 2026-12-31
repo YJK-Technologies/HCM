@@ -77,32 +77,38 @@ function Input({ }) {
 
   const employeeId = sessionStorage.getItem("selectedUserCode");
   useEffect(() => {
-    handleAcademic(employeeId);
-  }, []);
+    if (Managerdrop.length > 0 && employeeId) {
+      handleAcademic(employeeId);
+    }
+  }, [Managerdrop, employeeId]);
 
   const addRow = (relation) => {
     setAcademic((prev) =>
-      prev.map((item) =>
-        item.relation === relation
-          ? {
-            ...item,
-            members: [
-              ...item.members,
-              {
-                academicName: "",
-                major: "",
-                institution: "",
-                academicYear: "",
-                document: null,
-                documentUrl: "",
-                showDefaultImage: true,
-                keyfield: "",
-                purpose: "",
-              },
-            ],
-          }
-          : item,
-      ),
+      prev.map((item) => {
+        if (item.relation !== relation) return item;
+
+        const firstMember = item.members[0] || {};
+
+        return {
+          ...item,
+          members: [
+            ...item.members,
+            {
+              academicName: "",
+              major: "",
+              institution: "",
+              academicYear: "",
+              document: null,
+              documentUrl: "",
+              showDefaultImage: true,
+              keyfield: "",
+              purpose: "",
+              RepManager: firstMember.RepManager || "",
+              selectRepManager: firstMember.selectRepManager || null,
+            },
+          ],
+        };
+      }),
     );
   };
 
@@ -374,6 +380,7 @@ function Input({ }) {
             keyfield,
             major,
             purpose,
+            RepManager,
           } = item;
 
           console.log(document);
@@ -393,6 +400,11 @@ function Input({ }) {
             }
           }
 
+          // Add these 3 lines right here:
+          const selectedMgr = filteredOptionManager.find(
+            (option) => option.value === RepManager
+          );
+
           const memberData = {
             academicName: academicName,
             major: major,
@@ -403,6 +415,8 @@ function Input({ }) {
             document: documentFile,
             purpose: purpose,
             showDefaultImage: !documentUrl,
+            RepManager: selectedMgr ? selectedMgr.value : "",
+            selectRepManager: selectedMgr || null,
           };
 
           const existingRelation = acc.find(

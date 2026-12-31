@@ -80,11 +80,12 @@ function EmpFamPersonalDetail({ }) {
       relativedrop.length > 0 &&
       sexDrop.length > 0 &&
       nationalityDrop.length > 0 &&
-      booleanDrop.length > 0
+      booleanDrop.length > 0 &&
+      Managerdrop.length > 0
     ) {
       handleEmployeeFamily(employeeId);
     }
-  }, [relativedrop, sexDrop, nationalityDrop, booleanDrop]);
+  }, [relativedrop, sexDrop, nationalityDrop, booleanDrop, Managerdrop]);
 
   const EmployeeLoan = () => {
     navigate("/ManualEmployeeInfo");
@@ -105,17 +106,27 @@ function EmpFamPersonalDetail({ }) {
 
   const addRow = (relation) => {
     setFamilyMembers((prev) =>
-      prev.map((item) =>
-        item.relation === relation
-          ? {
-            ...item,
-            members: [
-              ...item.members,
-              { relationName: "", name: "", dob: "", Age: "", aadharNo: "" },
-            ],
-          }
-          : item,
-      ),
+      prev.map((item) => {
+        if (item.relation !== relation) return item;
+
+        const firstMember = item.members[0] || {};
+
+        return {
+          ...item,
+          members: [
+            ...item.members,
+            {
+              relationName: "",
+              name: "",
+              dob: "",
+              Age: "",
+              aadharNo: "",
+              RepManager: firstMember.RepManager || "",
+              selectRepManager: firstMember.selectRepManager || null,
+            },
+          ],
+        };
+      }),
     );
   };
 
@@ -364,6 +375,7 @@ function EmpFamPersonalDetail({ }) {
             Visa_Entitled,
             Visa_Expiry_Date,
             Air_Ticket_Entitled,
+            RepManager,
           } = item;
 
           const formattedDOB = formatDate(DOB);
@@ -373,6 +385,10 @@ function EmpFamPersonalDetail({ }) {
 
           const airTicketValue = Air_Ticket_Entitled === true ? "1" : "0";
           const visaEntitledValue = Visa_Entitled === true ? "1" : "0";
+
+          const selectedMgr = filteredOptionManager.find(
+            (option) => option.value === RepManager
+          );
           
           const memberData = {
             relationName: Relation || "",
@@ -403,6 +419,8 @@ function EmpFamPersonalDetail({ }) {
             passportNo: Passport_No,
             passportExpiryDate: formattedpassportExpiryDate,
             visaExpiryDate: formattedvisaExpiryDate,
+            RepManager: selectedMgr ? selectedMgr.value : "",
+            selectRepManager: selectedMgr || null,
           };
 
           const existingRelation = acc.find(

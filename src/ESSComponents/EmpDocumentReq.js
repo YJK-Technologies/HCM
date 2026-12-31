@@ -55,8 +55,10 @@ function EmpDocumentReq({ }) {
 
   const employeeId = sessionStorage.getItem("selectedUserCode");
   useEffect(() => {
-    handleRefNo(employeeId);
-  }, []);
+    if (Managerdrop.length > 0 && employeeId) {
+      handleRefNo(employeeId);
+    }
+  }, [Managerdrop, employeeId]);
 
   //code added by Pavun purpose of set user permisssion
   const permissions = JSON.parse(sessionStorage.getItem('permissions')) || {};
@@ -401,23 +403,20 @@ function EmpDocumentReq({ }) {
 
           console.log(documentUrl)
 
+          const selectedMgr = filteredOptionManager.find(
+            (opt) => opt.value === RepManager
+          );
+
           const memberData = {
             documentName: document_name || "",
             selectDocumentName: document_name
               ? { value: document_name, label: document_name }
               : null,
-
             documentUrl: documentUrl || DocumentImage,
             document: documentFile,
             keyfield: keyfield,
-
-            RepManager: RepManager || "",
-            selectRepManager: RepManager
-              ? filteredOptionManager.find(
-                (opt) => opt.value === RepManager
-              )
-              : null,
-
+            RepManager: selectedMgr ? selectedMgr.value : "",
+            selectRepManager: selectedMgr || null,
             isDefaultImage: !documentFile
           };
 
@@ -485,25 +484,27 @@ function EmpDocumentReq({ }) {
 
   const handleAddRow = (relation) => {
     setDocuments((prev) =>
-      prev.map((item) =>
-        item.relation === relation
-          ? {
-            ...item,
-            members: [
-              ...item.members,
-              {
-                documentName: '',
-                document: null,
-                documentUrl: DocumentImage,
-                keyfield: '',
-                RepManager: '',
-                selectRepManager: null,
-                isDefaultImage: true,
-              }
-            ]
-          }
-          : item
-      )
+      prev.map((item) => {
+        if (item.relation !== relation) return item;
+
+        const firstMember = item.members[0] || {};
+
+        return {
+          ...item,
+          members: [
+            ...item.members,
+            {
+              documentName: '',
+              document: null,
+              documentUrl: DocumentImage,
+              keyfield: '',
+              RepManager: firstMember.RepManager || '',
+              selectRepManager: firstMember.selectRepManager || null,
+              isDefaultImage: true,
+            }
+          ]
+        };
+      })
     );
   };
 
