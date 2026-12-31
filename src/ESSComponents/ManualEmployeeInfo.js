@@ -138,13 +138,14 @@ function ManualEmployeeInfo({ }) {
       countryDrop.length > 0 &&
       stateDrop.length > 0 &&
       otherDrop.length > 0 &&
+      Managerdrop.length > 0 &&
       employeeId
     ) {
       handleRefNo(employeeId);
     }
 
   }, [employeeId, IDdrop, genderdrop, KidsDrop, titleDrop, nationalityDrop, religionDrop,
-    Marital_StatusDrop, emergencyContactRelationDrop, cityDrop, countryDrop, stateDrop, otherDrop
+    Marital_StatusDrop, emergencyContactRelationDrop, cityDrop, countryDrop, stateDrop, otherDrop, Managerdrop
   ]);
 
   //code added by Pavun purpose of set user permisssion
@@ -316,7 +317,7 @@ function ManualEmployeeInfo({ }) {
           Number_of_Siblings: noOfSiblings,
           Number_of_Children: noOfChildren,
           Email_Business: businessEmail,
-          // Phone_Alternate: Phone2,
+          Phone_Alternate: Phone2,
           Emergency_Contact_Name: emergencyContactName,
           Emergency_Contact_Relationship: emergencyContactRelation,
           Emergency_Contact_Phone: emergencyContactPhone,
@@ -667,9 +668,9 @@ function ManualEmployeeInfo({ }) {
   };
 
   const filteredOptionState = stateDrop.map((option) => ({
-    value: option.attributedetails_name,
-    label: option.attributedetails_name,
-  }));
+  value: option.attributedetails_name?.trim(),
+  label: option.attributedetails_name?.trim(),
+}));
 
   useEffect(() => {
     const company_code = sessionStorage.getItem("selectedCompanyCode");
@@ -838,6 +839,7 @@ function ManualEmployeeInfo({ }) {
             Passport_Expiry_Date,
             Other_Id_Type,
             Other_Id_No,
+            RepManager,
           },
         ] = searchData;
 
@@ -946,10 +948,11 @@ function ManualEmployeeInfo({ }) {
         setCity(selectedCity?.value || null);
 
         const selectedState = filteredOptionState.find(
-          (option) => option.value === State,
-        );
-        setSelectedState(selectedState);
-        setState(selectedState?.value || null);
+  (option) =>
+    option.value?.trim().toLowerCase() === State?.trim().toLowerCase()
+);
+setSelectedState(selectedState || null);
+setState(selectedState?.value || "");
 
         const selectedCountry = filteredOptionCountry.find(
           (option) => option.value === Country,
@@ -962,6 +965,12 @@ function ManualEmployeeInfo({ }) {
         );
         setSelectedOtherIdType(selectedOtherIdType);
         setOtherIdType(selectedOtherIdType?.value || null);
+
+        const selectedMgr = filteredOptionManager.find(
+  (option) => option.value === RepManager
+);
+setselectedmanager(selectedMgr || null);
+setReportingManager(selectedMgr?.value || "");
 
         console.log("data fetched successfully");
       } else if (response.status === 404) {
@@ -1999,7 +2008,7 @@ function ManualEmployeeInfo({ }) {
             </div>
           </div>
 
-          <div className="col-md-2">
+          {/* <div className="col-md-2">
             <div className="inputGroup">
               <input
                 id="passportNo"
@@ -2080,7 +2089,7 @@ function ManualEmployeeInfo({ }) {
                 Other ID No
               </label>
             </div>
-          </div>
+          </div> */}
 
           <div className="col-md-2">
             <div className="inputGroup">
@@ -2092,7 +2101,7 @@ function ManualEmployeeInfo({ }) {
                 placeholder=""
                 value={purpose}
                 onChange={(e) => setpurpose(e.target.value)}
-                maxLength={30}
+                // maxLength={30}
                 autoComplete="off"
               />
               <label htmlFor="passportNo" className="exp-form-labels">

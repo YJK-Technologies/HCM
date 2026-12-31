@@ -104,7 +104,7 @@ const LeaveRequestPage = () => {
 
   const filterOptionLeaveType = LeaveDrop.map((option) => ({
     value: option.LeaveId,
-    label: option.LeaveId,
+    label: `${option.LeaveId} - ${option.Description}`,
   }));
 
 
@@ -113,7 +113,7 @@ const LeaveRequestPage = () => {
     const value = SelectedLeave ? SelectedLeave.value : '';
     setLeaveType(value);
 
-    if (value === "Comp Off") {
+    if (value === "CO") {
       if (FromDate) {
         setToDate(FromDate);
       }
@@ -669,6 +669,7 @@ const LeaveRequestPage = () => {
       },
       body: JSON.stringify({
         company_code: sessionStorage.getItem("selectedCompanyCode"),
+        Location_Code: sessionStorage.getItem('selectedLocationCode'),
         EmployeeId: sessionStorage.getItem("selectedUserCode")
       }),
     })
@@ -692,7 +693,7 @@ const LeaveRequestPage = () => {
 
   const filterOptionLeaves = [{ value: 'All', label: 'All' }, ...leaveDrop.map((option) => ({
     value: option.LeaveId,
-    label: option.LeaveId,
+    label: `${option.LeaveId} - ${option.Description}`,
   }))];
 
   const filterOptionStatus = [{ value: 'All', label: 'All' }, ...statusDrop.map((option) => ({
@@ -900,7 +901,7 @@ const LeaveRequestPage = () => {
                 </div>
               </div>
 
-              {LeaveType === "Comp Off" && (
+              {LeaveType === "CO" && (
                 <div className="col-md-3">
                   <div
                     className={`inputGroup selectGroup 

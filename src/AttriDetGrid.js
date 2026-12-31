@@ -507,8 +507,6 @@ function AttriDetGrid() {
     }
   };
 
-
-
   const saveEditedData = async () => {
     const modified_by = sessionStorage.getItem('selectedUserCode');
 
@@ -572,8 +570,6 @@ function AttriDetGrid() {
       }
     );
   };
-
-
 
   const deleteSelectedRows = async () => {
     const selectedRows = gridApi.getSelectedRows();

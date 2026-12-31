@@ -76,6 +76,7 @@ const Dashboard = (payslip) => {
   const gridRef = useRef(null);
 
   const [isGenerating, setIsGenerating] = useState(false);
+  const [imgError, setImgError] = useState({});
 
   useEffect(() => {
     if (upcomingBirthdays.length > 0) {
@@ -2869,19 +2870,18 @@ if (/^\d{2}-\d{2}-\d{4}$/.test(dateString)) {
                           <div className="joinee-accent-circle-bottom"></div>
 
                           <div className="profile-image-wrapper">
-                            {joinee.Photos ? (
+                            {joinee.Photos && !imgError[index] ? (
                               <img
                                 src={joinee.Photos}
                                 className="joinee-img-modern"
-                                alt="profile"
+                                alt={joinee.EmployeeName || "profile"}
+                                onError={() =>
+                                  setImgError((prev) => ({ ...prev, [index]: true }))
+                                }
                               />
                             ) : (
                               <div className="joinee-img-modern initials-avatar">
-                                {joinee.EmployeeName.split(" ")
-                                  .map((n) => n[0])
-                                  .join("")
-                                  .toUpperCase()
-                                  .slice(0, 2)}
+                                {joinee.EmployeeName?.trim()?.charAt(0)?.toUpperCase() || "?"}
                               </div>
                             )}
                             <div className="joinee-icon-badge">✨</div>
