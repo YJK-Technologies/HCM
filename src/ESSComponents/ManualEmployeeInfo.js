@@ -2008,7 +2008,7 @@ setReportingManager(selectedMgr?.value || "");
             </div>
           </div>
 
-          <div className="col-md-2">
+          {/* <div className="col-md-2">
             <div className="inputGroup">
               <input
                 id="passportNo"
@@ -2089,7 +2089,7 @@ setReportingManager(selectedMgr?.value || "");
                 Other ID No
               </label>
             </div>
-          </div>
+          </div> */}
 
           <div className="col-md-2">
             <div className="inputGroup">
@@ -2101,7 +2101,7 @@ setReportingManager(selectedMgr?.value || "");
                 placeholder=""
                 value={purpose}
                 onChange={(e) => setpurpose(e.target.value)}
-                maxLength={30}
+                // maxLength={30}
                 autoComplete="off"
               />
               <label htmlFor="passportNo" className="exp-form-labels">

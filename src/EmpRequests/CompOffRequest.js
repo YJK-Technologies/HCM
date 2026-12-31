@@ -702,8 +702,8 @@ const EmployeeCompOff = () => {
           <div className="col-md-2">
             <div
               className={`inputGroup selectGroup 
-                            ${selectedStatusSc ? "has-value" : ""} 
-                            ${isSelectedStatusSc ? "is-focused" : ""}`}
+              ${selectedStatusSc ? "has-value" : ""} 
+              ${isSelectedStatusSc ? "is-focused" : ""}`}
               title="Please select the Leave Status"
             >
               <Select
