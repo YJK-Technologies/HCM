@@ -1048,7 +1048,7 @@ function Input({ }) {
             <div className="exp-form-floating">
               <div className="info-label-container">
                 <label className="partyName">
-                  <strong>Project Name:</strong>{ProjectName}
+                  <strong>Project Name: </strong>{ProjectName}
                 </label>
               </div>
             </div>
@@ -1058,7 +1058,7 @@ function Input({ }) {
             <div className="exp-form-floating">
               <div className="info-label-container">
                 <label className="partyName">
-                  <strong>Project Manager:</strong>{Manager}
+                  <strong>Project Manager: </strong>{Manager}
                 </label>
               </div>
             </div>
@@ -1068,7 +1068,7 @@ function Input({ }) {
             <div className="exp-form-floating">
               <div className="info-label-container">
                 <label className="partyName">
-                  <strong> Start Date:</strong>{startDate}
+                  <strong> Start Date: </strong>{startDate}
                 </label>
               </div>
             </div>
@@ -1078,7 +1078,7 @@ function Input({ }) {
             <div className="exp-form-floating">
               <div className="info-label-container">
                 <label className="exp-form-labels partyName">
-                  <strong>End Date:</strong> {endDate}
+                  <strong>End Date: </strong>{endDate}
                 </label>
               </div>
             </div>
@@ -1097,7 +1097,7 @@ function Input({ }) {
                 autoComplete="off"
               />
               <label className="exp-form-labels">
-                <strong>Project Description:</strong>
+                <strong>Project Description: </strong>
               </label>
             </div>
           </div>
@@ -1107,7 +1107,7 @@ function Input({ }) {
           <div className="col-md-3">
             <div className="info-label-container">
               <label htmlFor="EmployeeId " className="partyName">
-                <strong> Task Master ID  :</strong>{TaskMaster}
+                <strong> Task Master ID: </strong>{TaskMaster}
               </label>
             </div>
           </div>

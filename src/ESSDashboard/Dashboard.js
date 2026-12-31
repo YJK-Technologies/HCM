@@ -1275,17 +1275,31 @@ const Dashboard = () => {
       /* ---------- Family Change Group ---------- */
       const groupedFamily = {};
 
+      // familyChangeData.forEach((row) => {
+      //   if (!groupedFamily[row.info_request_id]) {
+      //     groupedFamily[row.Info_request_id] = {
+      //       type: "Family",
+      //       id: row.info_request_id,
+      //       EmployeeId: row.EmployeeId,
+      //       EmployeeName: row.Employee_Name,
+      //       title: "Detail Changes",
+      //       status: row.request_status,
+      //     };
+      //   }
+      // });
       familyChangeData.forEach((row) => {
         if (!groupedFamily[row.info_request_id]) {
-          groupedFamily[row.Info_request_id] = {
+          groupedFamily[row.info_request_id] = {
             type: "Family",
             id: row.info_request_id,
             EmployeeId: row.EmployeeId,
             EmployeeName: row.Employee_Name,
             title: "Detail Changes",
             status: row.request_status,
+            rows: [],
           };
         }
+        groupedFamily[row.info_request_id].rows.push(row);
       });
 
       const formattedFamily = Object.values(groupedFamily);
@@ -1462,16 +1476,21 @@ const Dashboard = () => {
       else if (type === "Employee") {
         url = `${config.apiBaseUrl}/ApprovePersonalRequest`;
 
+        const selectedRequest = dashboardRequests.find(
+          (r) => r.id === id && r.type === "Employee",
+        );
+
         body = {
-          approvalData: [
-            {
-              Info_request_id: id,
-              company_code,
-              Location_Code,
-              request_status: status,
-              approver_id: sessionStorage.getItem("selectedUserCode"),
-            },
-          ],
+          approvalData: selectedRequest.rows.map((row) => ({
+            detail_id: row.detail_id,
+            info_request_id: row.info_request_id,
+            company_code,
+            Location_Code,
+            EmployeeId: row.EmployeeId,
+            request_status: status,
+            created_by: sessionStorage.getItem("selectedUserCode"),
+            modified_by: sessionStorage.getItem("selectedUserCode"),
+          })),
         };
       }
 
@@ -1479,17 +1498,21 @@ const Dashboard = () => {
       else if (type === "Family") {
         url = `${config.apiBaseUrl}/ApproveFamilyRequest`;
 
+        const selectedRequest = dashboardRequests.find(
+          (r) => r.id === id && r.type === "Family",
+        );
+
         body = {
-          approvalData: [
-            {
-              Info_request_id: id,
-              company_code,
-              Location_Code,
-              request_status: status,
-              approver_id: sessionStorage.getItem("selectedUserCode"),
-              modified_by: sessionStorage.getItem("selectedUserCode"),
-            }
-          ]
+          approvalData: selectedRequest.rows.map((row) => ({
+            detail_id: row.detail_id,
+            info_request_id: row.info_request_id,
+            company_code,
+            Location_Code,
+            EmployeeId: row.EmployeeId,
+            request_status: status,
+            created_by: sessionStorage.getItem("selectedUserCode"),
+            modified_by: sessionStorage.getItem("selectedUserCode"),
+          })),
         };
       }
 
@@ -3407,13 +3430,26 @@ const Dashboard = () => {
                     <div className="req-content">
                       <div className="req-top-row">
                         <span className="req-emp-name">{req.EmployeeName}</span>
-                        <span className="req-type-tag" onClick={(e) => {
+                        {/* <span className="req-type-tag" onClick={(e) => {
                           e.stopPropagation();
                           navigate("/RequestReport", {
                             state: { employeeId: req.EmployeeId, type: req.type, status: "Pending", mode: "type" },
                           });
                         }}>
                           {req.type}
+                        </span> */}
+                        <span
+                          className="req-type-tag"
+                          title={`View all ${req.type} requests`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate("/RequestReport", {
+                              state: { employeeId: "", type: req.type, status: "Pending", mode: "type" },
+                            });
+                          }}
+                        >
+                          {req.type}
+                          <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: "9px" }}></i>
                         </span>
                       </div>
 

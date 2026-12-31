@@ -39,6 +39,7 @@ function InterviewCompletionRate({ }) {
   const gridApiRef = useRef(null);
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
+  const Location_Code = sessionStorage.getItem('selectedLocationCode')
 
   const formatDate = (isoDateString) => {
     if (!isoDateString) return ""; // ✅ null / undefined / empty handle
@@ -108,7 +109,7 @@ function InterviewCompletionRate({ }) {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ company_code }),
+          body: JSON.stringify({ company_code, Location_Code }),
         });
 
         if (!response.ok) {
@@ -242,7 +243,7 @@ function InterviewCompletionRate({ }) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ company_code }),
+      body: JSON.stringify({ company_code, Location_Code }),
     })
       .then((response) => response.json())
       .then((data) => {
