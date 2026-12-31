@@ -113,7 +113,9 @@ const generatePDF = async (payslip) => {
 
   // Convert to Blob and send to backend
   const pdfBlob = pdf.output("blob");
-  const fileName = `${payslip.EmployeeId}_${payslip.company_code}_Payslip_${payslip.SalaryMonth}.pdf`;
+  // const fileName = `${payslip.EmployeeId}_${payslip.company_code}_Payslip_${payslip.SalaryMonth}.pdf`;
+  const safeEmployeeId = String(payslip.EmployeeId || "").replace(/\//g, "_");
+  const fileName = `${safeEmployeeId}_${payslip.company_code}_Payslip_${payslip.SalaryMonth}.pdf`;
 
   const formData = new FormData();
   formData.append("pdf", pdfBlob, fileName);
