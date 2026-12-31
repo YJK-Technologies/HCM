@@ -289,8 +289,8 @@ const maxDOBString = maxDOB.toISOString().split("T")[0];
       !address3 ||
       !permanantAddress ||
       !Status ||
-      !pan_No ||
-      !Aadhaar_no ||
+      // !pan_No ||
+      // !Aadhaar_no ||
       !selectedmartial ||
       !kids ||
       !Grade_id ||

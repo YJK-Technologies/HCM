@@ -141,7 +141,7 @@ function InterviewPanelMem({ }) {
 
   useEffect(() => {
     const company_code = sessionStorage.getItem("selectedCompanyCode");
-
+    const Location_Code = sessionStorage.getItem('selectedLocationCode')
     const fetchDept = async () => {
       try {
         const response = await fetch(`${config.apiBaseUrl}/Employee_ID`, {
@@ -149,7 +149,7 @@ function InterviewPanelMem({ }) {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ company_code }),
+          body: JSON.stringify({ company_code, Location_Code}),
         });
 
         if (!response.ok) {
