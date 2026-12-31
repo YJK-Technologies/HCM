@@ -1615,7 +1615,7 @@ const AccountInformation = () => {
           <div className="col-md-2">
             <div className="exp-form-floating">
               <div className="info-label-container">
-                <label class="exp-form-labels partyName"> <strong> Files : </strong></label>
+                <label class="exp-form-labels partyName"> <strong> Files: </strong></label>
               </div>
             </div>
 
@@ -1795,8 +1795,8 @@ const AccountInformation = () => {
             <div
               className={`inputGroup selectGroup 
               ${selectedUser ? "has-value" : ""} 
-              ${isSelectUser ? "is-focused" : ""}`}
-              title='Please select the User Code'
+              ${isSelectUser ? "is-focused" : ""}`} 
+              title='Please select the User Code' 
             >
               <Select
                 id="Approvedby"
@@ -1809,7 +1809,7 @@ const AccountInformation = () => {
                 onBlur={() => setIsSelectUser(false)}
                 isClearable
               />
-              <label for="sname" className={` floating-label ${error && !usercode ? 'text-danger' : ''}`}>User Code<span className="text-danger">*</span></label>
+              <label for="sname" className={`floating-label ${error && !usercode ? 'text-danger' : ''}`}>User Code<span className="text-danger">*</span></label>
             </div>
           </div>
 

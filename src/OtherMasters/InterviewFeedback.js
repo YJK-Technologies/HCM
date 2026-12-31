@@ -68,6 +68,7 @@ function InterviewFeedback({ }) {
 
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
+  const Location_Code = sessionStorage.getItem('selectedLocationCode')
 
   const navigate = useNavigate();
 
@@ -139,7 +140,7 @@ function InterviewFeedback({ }) {
 
   useEffect(() => {
     const company_code = sessionStorage.getItem('selectedCompanyCode');
-
+    const Location_Code = sessionStorage.getItem('selectedLocationCode')
     const fetchDept = async () => {
       try {
         const response = await fetch(`${config.apiBaseUrl}/Employee_ID`, {
@@ -147,7 +148,7 @@ function InterviewFeedback({ }) {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ company_code }),
+          body: JSON.stringify({ company_code, Location_Code }),
         });
 
         if (!response.ok) {
@@ -176,7 +177,7 @@ function InterviewFeedback({ }) {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ company_code }),
+          body: JSON.stringify({ company_code, Location_Code }),
         });
 
         if (!response.ok) {
@@ -203,7 +204,7 @@ function InterviewFeedback({ }) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ company_code })
+      body: JSON.stringify({ company_code, Location_Code })
     })
       .then((response) => response.json())
       .then((data) => {
@@ -224,7 +225,7 @@ function InterviewFeedback({ }) {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ company_code }),
+          body: JSON.stringify({ company_code, Location_Code }),
         });
 
         if (!response.ok) {
@@ -253,7 +254,7 @@ function InterviewFeedback({ }) {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ company_code }),
+          body: JSON.stringify({ company_code, Location_Code }),
         });
 
         if (!response.ok) {
@@ -280,7 +281,7 @@ function InterviewFeedback({ }) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ company_code })
+      body: JSON.stringify({ company_code, Location_Code })
     })
       .then((data) => data.json())
       .then((val) => setStatusdrop(val))
@@ -295,7 +296,7 @@ function InterviewFeedback({ }) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ company_code })
+      body: JSON.stringify({ company_code, Location_Code })
     })
       .then((response) => response.json())
       .then((data) => {
@@ -316,7 +317,7 @@ function InterviewFeedback({ }) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ company_code })
+      body: JSON.stringify({ company_code, Location_Code })
     })
       .then((response) => response.json())
       .then((data) => {
@@ -555,13 +556,13 @@ function InterviewFeedback({ }) {
             interview_feedbackData: Array.isArray(rowData)
               ? rowData.map((row) => ({
                 ...row,
-                company_code,
+                company_code, Location_Code,
                 modified_by,
               }))
               : [
                 {
                   ...rowData,
-                  company_code,
+                  company_code, Location_Code,
                   modified_by,
                 },
               ],
@@ -609,13 +610,13 @@ function InterviewFeedback({ }) {
             interview_feedbackData: Array.isArray(rowData)
               ? rowData.map((row) => ({
                 ...row,
-                company_code,
+                company_code, Location_Code,
                 modified_by,
               }))
               : [
                 {
                   ...rowData,
-                  company_code,
+                  company_code, Location_Code,
                   modified_by,
                 },
               ],
