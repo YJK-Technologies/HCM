@@ -118,6 +118,7 @@ const Dashboard = () => {
   const intervalRef = useRef(null);
 
   const [checkInMode, setCheckInMode] = useState("");
+  const [imgError, setImgError] = useState({});
 
   const Location_Code = sessionStorage.getItem('selectedLocationCode')
 
@@ -1275,10 +1276,10 @@ const Dashboard = () => {
       const groupedFamily = {};
 
       familyChangeData.forEach((row) => {
-        if (!groupedFamily[row.Info_request_id]) {
+        if (!groupedFamily[row.info_request_id]) {
           groupedFamily[row.Info_request_id] = {
             type: "Family",
-            id: row.Info_request_id,
+            id: row.info_request_id,
             EmployeeId: row.EmployeeId,
             EmployeeName: row.Employee_Name,
             title: "Detail Changes",
@@ -3201,19 +3202,22 @@ const Dashboard = () => {
                             <div className="joinee-accent-circle-bottom"></div>
 
                             <div className="profile-image-wrapper">
-                              {joinee.Photos ? (
-                                <img src={joinee.Photos} className="joinee-img-modern" alt="profile" />
-                              ) : (
-                                <div className="joinee-img-modern initials-avatar">
-                                  {joinee.EmployeeName.split(" ")
-                                    .map((n) => n[0])
-                                    .join("")
-                                    .toUpperCase()
-                                    .slice(0, 2)}
-                                </div>
-                              )}
-                              <div className="joinee-icon-badge">✨</div>
-                            </div>
+                            {joinee.Photos && !imgError[index] ? (
+                              <img
+                                src={joinee.Photos}
+                                className="joinee-img-modern"
+                                alt={joinee.EmployeeName || "profile"}
+                                onError={() =>
+                                  setImgError((prev) => ({ ...prev, [index]: true }))
+                                }
+                              />
+                            ) : (
+                              <div className="joinee-img-modern initials-avatar">
+                                {joinee.EmployeeName?.trim()?.charAt(0)?.toUpperCase() || "?"}
+                              </div>
+                            )}
+                            <div className="joinee-icon-badge">✨</div>
+                          </div>
 
                             <div className="joinee-details mt-3">
                               <h6 className="emp-name-text">

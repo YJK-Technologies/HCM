@@ -9,6 +9,7 @@ import Select from "react-select";
 import * as XLSX from "xlsx-js-style";
 import { useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { showConfirmationToast } from '../ToastConfirmation';
 import { format } from "date-fns";
 const config = require("../Apiconfig");
 
@@ -202,218 +203,237 @@ function RequestReport({ }) {
     }
   };
 
+// const handleApproval = async (type, id, row, isApproved) => {
+//   try {
+//     const company_code = sessionStorage.getItem("selectedCompanyCode");
+
+//     let url = "";
+//     let body = {};
+//     const status = isApproved ? "Approved" : "Rejected";
+
+//     if (type === "Leave") {
+
+//       // Validate only while approving Leave
+//       if (isApproved) {
+//         const today = new Date();
+//         today.setHours(0, 0, 0, 0);
+
+//         // row.FromDate format: YYYY-MM-DD
+//         const leaveDate = new Date(`${row.FromDate}T00:00:00`);
+//         leaveDate.setHours(0, 0, 0, 0);
+
+//         if (leaveDate < today) {
+//           toast.warning("Past date leave cannot be approved.");
+//           return;
+//         }
+//       }
+
+//       url = `${config.apiBaseUrl}/LeaveAuthorization`;
+
+//       body = {
+//         EmployeeId: id,
+//         LeaveStatus: status,
+//         FromDate: row.FromDate,
+//         company_code: sessionStorage.getItem("selectedCompanyCode"),
+//         Location_Code: sessionStorage.getItem("selectedLocationCode"),
+//         modified_by: sessionStorage.getItem("selectedUserCode")
+//       };
+
+//     } else if (type === "Loan") {
+//       url = `${config.apiBaseUrl}/ApprovalLoan`;
+
+//       body = {
+//         loan_request_id: id,
+//         company_code,
+//         Location_Code: sessionStorage.getItem("selectedLocationCode"),
+//         request_status: status,
+//       };
+
+//     } else if (type === "Visa") {
+//       url = `${config.apiBaseUrl}/ApprovalVisa`;
+
+//       body = {
+//         visa_request_id: id,
+//         company_code,
+//         Location_Code: sessionStorage.getItem("selectedLocationCode"),
+//         request_status: status,
+//         Modified_by: sessionStorage.getItem("selectedUserCode")
+//       };
+
+//     } else if (type === "Travel") {
+//       url = `${config.apiBaseUrl}/ApprovalTravel`;
+
+//       body = {
+//         travel_request_id: id,
+//         company_code,
+//         Location_Code: sessionStorage.getItem("selectedLocationCode"),
+//         request_status: status,
+//         modified_by: sessionStorage.getItem("selectedUserCode")
+//       };
+
+//     } else if (type === "Comp Off") {
+//       url = `${config.apiBaseUrl}/DashboardCompOffApproval`;
+
+//       body = {
+//         EmployeeId: row.EmployeeId,
+//         Status: status,
+//         HolidayDate: row.HolidayDate,
+//         ApprovedBy: sessionStorage.getItem("selectedUserCode"),
+//         CompanyCode: company_code,
+//         Location_Code: sessionStorage.getItem("selectedLocationCode"),
+//         ModifiedBy: sessionStorage.getItem("selectedUserCode"),
+//         Keyfield: id,
+//       };
+
+//     } else if (type === "Shift Change") {
+//       url = `${config.apiBaseUrl}/shiftRequestManagerApproval`;
+
+//       body = {
+//         request_id: id,
+//         company_code,
+//         Location_Code: sessionStorage.getItem("selectedLocationCode"),
+//         request_status: status,
+//         modified_by: sessionStorage.getItem("selectedUserCode"),
+//       };
+//     }
+
+//     const response = await fetch(url, {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json",
+//       },
+//       body: JSON.stringify(body),
+//     });
+
+//     if (response.ok) {
+//       toast.success(`${type} ${status} successfully`);
+//       handleSearch(requestType, searchEmpId, searchId, Status);
+//     } else {
+//       const errorData = await response.json();
+//       toast.error(errorData.message || "Failed to process request");
+//     }
+//   } catch (error) {
+//     console.error("Approval error:", error);
+//     toast.error("Something went wrong");
+//   }
+// };
+
 const handleApproval = async (type, id, row, isApproved) => {
-  try {
-    const company_code = sessionStorage.getItem("selectedCompanyCode");
+  const company_code = sessionStorage.getItem("selectedCompanyCode");
+  const status = isApproved ? "Approved" : "Rejected";
+  const actionText = isApproved ? "approve" : "reject";
+  const cancelActionText = isApproved ? "approval" : "rejection";
 
-    let url = "";
-    let body = {};
-    const status = isApproved ? "Approved" : "Rejected";
+  // 1. Validate Leave past date BEFORE showing confirmation toast
+  if (type === "Leave" && isApproved) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    if (type === "Leave") {
+    // row.FromDate format: YYYY-MM-DD
+    const leaveDate = new Date(`${row.FromDate}T00:00:00`);
+    leaveDate.setHours(0, 0, 0, 0);
 
-      // Validate only while approving Leave
-      if (isApproved) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        // row.FromDate format: YYYY-MM-DD
-        const leaveDate = new Date(`${row.FromDate}T00:00:00`);
-        leaveDate.setHours(0, 0, 0, 0);
-
-        if (leaveDate < today) {
-          toast.warning("Past date leave cannot be approved.");
-          return;
-        }
-      }
-
-      url = `${config.apiBaseUrl}/LeaveAuthorization`;
-
-      body = {
-        EmployeeId: id,
-        LeaveStatus: status,
-        FromDate: row.FromDate,
-        company_code: sessionStorage.getItem("selectedCompanyCode"),
-        Location_Code: sessionStorage.getItem("selectedLocationCode"),
-        modified_by: sessionStorage.getItem("selectedUserCode")
-      };
-
-    } else if (type === "Loan") {
-      url = `${config.apiBaseUrl}/ApprovalLoan`;
-
-      body = {
-        loan_request_id: id,
-        company_code,
-        Location_Code: sessionStorage.getItem("selectedLocationCode"),
-        request_status: status,
-      };
-
-    } else if (type === "Visa") {
-      url = `${config.apiBaseUrl}/ApprovalVisa`;
-
-      body = {
-        visa_request_id: id,
-        company_code,
-        Location_Code: sessionStorage.getItem("selectedLocationCode"),
-        request_status: status,
-        Modified_by: sessionStorage.getItem("selectedUserCode")
-      };
-
-    } else if (type === "Travel") {
-      url = `${config.apiBaseUrl}/ApprovalTravel`;
-
-      body = {
-        travel_request_id: id,
-        company_code,
-        Location_Code: sessionStorage.getItem("selectedLocationCode"),
-        request_status: status,
-        modified_by: sessionStorage.getItem("selectedUserCode")
-      };
-
-    } else if (type === "Comp Off") {
-      url = `${config.apiBaseUrl}/DashboardCompOffApproval`;
-
-      body = {
-        EmployeeId: row.EmployeeId,
-        Status: status,
-        HolidayDate: row.HolidayDate,
-        ApprovedBy: sessionStorage.getItem("selectedUserCode"),
-        CompanyCode: company_code,
-        Location_Code: sessionStorage.getItem("selectedLocationCode"),
-        ModifiedBy: sessionStorage.getItem("selectedUserCode"),
-        Keyfield: id,
-      };
-
-    } else if (type === "Shift Change") {
-      url = `${config.apiBaseUrl}/shiftRequestManagerApproval`;
-
-      body = {
-        request_id: id,
-        company_code,
-        Location_Code: sessionStorage.getItem("selectedLocationCode"),
-        request_status: status,
-        modified_by: sessionStorage.getItem("selectedUserCode"),
-      };
+    if (leaveDate < today) {
+      toast.warning("Past date leave cannot be approved.");
+      return;
     }
-
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
-    });
-
-    if (response.ok) {
-      toast.success(`${type} ${status} successfully`);
-      handleSearch(requestType, searchEmpId, searchId, Status);
-    } else {
-      const errorData = await response.json();
-      toast.error(errorData.message || "Failed to process request");
-    }
-  } catch (error) {
-    console.error("Approval error:", error);
-    toast.error("Something went wrong");
   }
+
+  // 2. Screen / Type-ku yetha maari confirmation message
+  const confirmationMessage = `Are you sure you want to ${actionText} this ${type} request?`;
+
+  // 3. Confirmation Toast
+  showConfirmationToast(
+    confirmationMessage,
+    async () => {
+      try {
+        let url = "";
+        let body = {};
+
+        if (type === "Leave") {
+          url = `${config.apiBaseUrl}/LeaveAuthorization`;
+          body = {
+            EmployeeId: id,
+            LeaveStatus: status,
+            FromDate: row.FromDate,
+            company_code,
+            Location_Code: sessionStorage.getItem("selectedLocationCode"),
+            modified_by: sessionStorage.getItem("selectedUserCode"),
+          };
+        } else if (type === "Loan") {
+          url = `${config.apiBaseUrl}/ApprovalLoan`;
+          body = {
+            loan_request_id: id,
+            company_code,
+            Location_Code: sessionStorage.getItem("selectedLocationCode"),
+            request_status: status,
+          };
+        } else if (type === "Visa") {
+          url = `${config.apiBaseUrl}/ApprovalVisa`;
+          body = {
+            visa_request_id: id,
+            company_code,
+            Location_Code: sessionStorage.getItem("selectedLocationCode"),
+            request_status: status,
+            Modified_by: sessionStorage.getItem("selectedUserCode"),
+          };
+        } else if (type === "Travel") {
+          url = `${config.apiBaseUrl}/ApprovalTravel`;
+          body = {
+            travel_request_id: id,
+            company_code,
+            Location_Code: sessionStorage.getItem("selectedLocationCode"),
+            request_status: status,
+            modified_by: sessionStorage.getItem("selectedUserCode"),
+          };
+        } else if (type === "Comp Off") {
+          url = `${config.apiBaseUrl}/DashboardCompOffApproval`;
+          body = {
+            EmployeeId: row.EmployeeId,
+            Status: status,
+            HolidayDate: row.HolidayDate,
+            ApprovedBy: sessionStorage.getItem("selectedUserCode"),
+            CompanyCode: company_code,
+            Location_Code: sessionStorage.getItem("selectedLocationCode"),
+            ModifiedBy: sessionStorage.getItem("selectedUserCode"),
+            Keyfield: id,
+          };
+        } else if (type === "Shift Change") {
+          url = `${config.apiBaseUrl}/shiftRequestManagerApproval`;
+          body = {
+            request_id: id,
+            company_code,
+            Location_Code: sessionStorage.getItem("selectedLocationCode"),
+            request_status: status,
+            modified_by: sessionStorage.getItem("selectedUserCode"),
+          };
+        }
+
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+
+        if (response.ok) {
+          toast.success(`${type} ${status} successfully`);
+          handleSearch(requestType, searchEmpId, searchId, Status);
+        } else {
+          const errorData = await response.json();
+          toast.error(errorData.message || "Failed to process request");
+        }
+      } catch (error) {
+        console.error("Approval error:", error);
+        toast.error("Something went wrong");
+      }
+    },
+    () => {
+      toast.info(`${type} ${cancelActionText} cancelled.`);
+    }
+  );
 };
-
-
-  // const handleApproval = async (type, id, row, isApproved) => {
-  //   try {
-  //     const company_code = sessionStorage.getItem("selectedCompanyCode");
-
-  //     let url = "";
-  //     let body = {};
-  //     const status = isApproved ? "Approved" : "Rejected";
-
-  //     if (type === "Leave") {
-  //       const [day, month, year] = row.FromDate.split("-");
-  //       const backendDate = `${year}-${month}-${day}`;
-
-  //       url = `${config.apiBaseUrl}/LeaveAuthorization`;
-
-  //       body = {
-  //         EmployeeId: id,
-  //         LeaveStatus: status,
-  //         FromDate: row.FromDate,
-  //         company_code: sessionStorage.getItem("selectedCompanyCode"),
-  //         Location_Code: sessionStorage.getItem('selectedLocationCode'),
-  //         modified_by: sessionStorage.getItem("selectedUserCode")
-  //       };
-  //     } else if (type === "Loan") {
-  //       url = `${config.apiBaseUrl}/ApprovalLoan`;
-
-  //       body = {
-  //         loan_request_id: id,
-  //         company_code,
-  //         Location_Code: sessionStorage.getItem('selectedLocationCode'),
-  //         request_status: status,
-  //       };
-  //     } else if (type === "Visa") {
-  //       url = `${config.apiBaseUrl}/ApprovalVisa`;
-
-  //       body = {
-  //         visa_request_id: id,
-  //         company_code,
-  //         Location_Code: sessionStorage.getItem('selectedLocationCode'),
-  //         request_status: status,
-  //         Modified_by: sessionStorage.getItem("selectedUserCode")
-  //       };
-  //     } else if (type === "Travel") {
-  //       url = `${config.apiBaseUrl}/ApprovalTravel`;
-
-  //       body = {
-  //         travel_request_id: id,
-  //         company_code,
-  //         Location_Code: sessionStorage.getItem('selectedLocationCode'),
-  //         request_status: status,
-  //         modified_by: sessionStorage.getItem("selectedUserCode")
-  //       };
-  //     } else if (type === "Comp Off") {
-  //       url = `${config.apiBaseUrl}/DashboardCompOffApproval`;
-
-  //       body = {
-  //         EmployeeId: row.EmployeeId,
-  //         Status: status,
-  //         HolidayDate: row.HolidayDate,
-  //         ApprovedBy: sessionStorage.getItem("selectedUserCode"),
-  //         CompanyCode: company_code,
-  //         Location_Code: sessionStorage.getItem('selectedLocationCode'),
-  //         ModifiedBy: sessionStorage.getItem("selectedUserCode"),
-  //         Keyfield: id,
-  //       };
-  //     } else if (type === "Shift Change") {
-  //       url = `${config.apiBaseUrl}/shiftRequestManagerApproval`;
-
-  //       body = {
-  //         request_id: id,
-  //         company_code,
-  //         Location_Code: sessionStorage.getItem('selectedLocationCode'),
-  //         request_status: status,
-  //         modified_by: sessionStorage.getItem('selectedUserCode'),
-  //       };
-  //     }
-
-  //     const response = await fetch(url, {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify(body),
-  //     });
-
-  //     if (response.ok) {
-  //       toast.success(`${type} ${status} successfully`);
-  //       handleSearch(requestType, searchEmpId, searchId, Status);
-  //     } else {
-  //       const errorData = await response.json();
-  //       toast.error(errorData.message || "Failed to process request");
-  //     }
-  //   } catch (error) {
-  //     console.error("Approval error:", error);
-  //     toast.error("Something went wrong");
-  //   }
-  // };
 
   //Loan Report Screen Input Fields
   const [rowLoanData, setRowLoanData] = useState([]);
@@ -2522,45 +2542,55 @@ const handleApproval = async (type, id, row, isApproved) => {
   };
 
   const handleAcademicApproval = async (row, isApproved) => {
-    try {
-      const status = isApproved ? "Approved" : "Rejected";
+  const status = isApproved ? "Approved" : "Rejected";
+  const actionText = isApproved ? "approve" : "reject";
+  const cancelActionText = isApproved ? "approval" : "rejection";
 
-      const response = await fetch(
-        `${config.apiBaseUrl}/ApproveAcademicRequest`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            approvalData: [
-              {
-                detail_id: row.detail_id,
-                info_request_id: row.info_request_id,
-                company_code: row.company_code,
-                EmployeeId: row.EmployeeId,
-                request_status: status,
-                created_by: sessionStorage.getItem("selectedUserCode"),
-                modified_by: sessionStorage.getItem("selectedUserCode"),
-                Location_Code
-              },
-            ],
-          }),
-        },
-      );
+  showConfirmationToast(
+    `Are you sure you want to ${actionText} this Academic request?`,
+    async () => {
+      try {
+        const response = await fetch(
+          `${config.apiBaseUrl}/ApproveAcademicRequest`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              approvalData: [
+                {
+                  detail_id: row.detail_id,
+                  info_request_id: row.info_request_id,
+                  company_code: row.company_code,
+                  EmployeeId: row.EmployeeId,
+                  request_status: status,
+                  created_by: sessionStorage.getItem("selectedUserCode"),
+                  modified_by: sessionStorage.getItem("selectedUserCode"),
+                  Location_Code,
+                },
+              ],
+            }),
+          }
+        );
 
-      if (response.ok) {
-        toast.success(`Academic Request ${status}`);
-        fetchAcademicData();
-      } else {
-        const error = await response.json();
-        toast.error(error.message || "Failed to process request");
+        if (response.ok) {
+          toast.success(`Academic Request ${status}`);
+          fetchAcademicData();
+        } else {
+          const error = await response.json();
+          toast.error(error.message || "Failed to process request");
+        }
+      } catch (error) {
+        console.error("Approval Error:", error);
+        toast.error("Something went wrong");
       }
-    } catch (error) {
-      console.error("Approval Error:", error);
-      toast.error("Something went wrong");
+    },
+    () => {
+      toast.info(`Academic request ${cancelActionText} cancelled.`);
     }
-  };
+  );
+};
 
   const handleAcademicSearch = async () => {
     try {
@@ -2672,9 +2702,10 @@ const handleApproval = async (type, id, row, isApproved) => {
       headerName: "Created By",
       field: "created_by",
       cellStyle: { textAlign: "center" },
+      hide: true,
     },
     {
-      headerName: "Created Date",
+      headerName: "Requested Date",
       field: "created_date",
       cellStyle: { textAlign: "center" },
     },
@@ -2904,44 +2935,55 @@ const handleApproval = async (type, id, row, isApproved) => {
   };
 
   const handlePersonalApproval = async (row, isApproved) => {
-    try {
-      const status = isApproved ? "Approved" : "Rejected";
+  const status = isApproved ? "Approved" : "Rejected";
+  const actionText = isApproved ? "approve" : "reject";
+  const cancelActionText = isApproved ? "approval" : "rejection";
 
-      const response = await fetch(`${config.apiBaseUrl}/ApprovePersonalRequest`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            approvalData: [
-              {
-                detail_id: row.detail_id,
-                info_request_id: row.info_request_id,
-                company_code: row.company_code,
-                EmployeeId: row.EmployeeId,
-                request_status: status,
-                Location_Code,
-                created_by: sessionStorage.getItem("selectedUserCode"),
-                modified_by: sessionStorage.getItem("selectedUserCode"),
-              },
-            ],
-          }),
+  showConfirmationToast(
+    `Are you sure you want to ${actionText} this Personal request?`,
+    async () => {
+      try {
+        const response = await fetch(
+          `${config.apiBaseUrl}/ApprovePersonalRequest`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              approvalData: [
+                {
+                  detail_id: row.detail_id,
+                  info_request_id: row.info_request_id,
+                  company_code: row.company_code,
+                  EmployeeId: row.EmployeeId,
+                  request_status: status,
+                  Location_Code,
+                  created_by: sessionStorage.getItem("selectedUserCode"),
+                  modified_by: sessionStorage.getItem("selectedUserCode"),
+                },
+              ],
+            }),
+          }
+        );
+
+        if (response.ok) {
+          toast.success(`Personal Request ${status}`);
+          fetchPersonalData(); // 🔁 reload
+        } else {
+          const error = await response.json();
+          toast.error(error.message || "Failed to process request");
         }
-      );
-
-      if (response.ok) {
-        toast.success(`Personal Request ${status}`);
-        fetchPersonalData(); // 🔁 reload
-      } else {
-        const error = await response.json();
-        toast.error(error.message || "Failed to process request");
+      } catch (error) {
+        console.error("Approval Error:", error);
+        toast.error("Something went wrong");
       }
-    } catch (error) {
-      console.error("Approval Error:", error);
-      toast.error("Something went wrong");
+    },
+    () => {
+      toast.info(`Personal request ${cancelActionText} cancelled.`);
     }
-  };
+  );
+};
 
   const handlePersonalReset = () => {
     setPersonalColumn("");
@@ -3023,6 +3065,7 @@ const handleApproval = async (type, id, row, isApproved) => {
       headerName: "Created By",
       field: "created_by",
       cellStyle: { textAlign: "center" },
+      hide: true,
     },
     {
       headerName: "Created Date",
@@ -3170,43 +3213,53 @@ const handleApproval = async (type, id, row, isApproved) => {
     fetchFamilyData();
   };
 
-  const handleFamilyApproval = async (row, isApproved) => {
-    try {
-      const status = isApproved ? "Approved" : "Rejected";
+const handleFamilyApproval = async (row, isApproved) => {
+  const status = isApproved ? "Approved" : "Rejected";
+  const actionText = isApproved ? "approve" : "reject";
+  const cancelActionText = isApproved ? "approval" : "rejection";
 
-      const response = await fetch(`${config.apiBaseUrl}/ApproveFamilyRequest`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          approvalData: [
-            {
-              detail_id: row.detail_id,
-              info_request_id: row.info_request_id,
-              company_code: row.company_code,
-              EmployeeId: row.EmployeeId,
-              Location_Code,
-              request_status: status,
-              created_by: sessionStorage.getItem("selectedUserCode"),
-              modified_by: sessionStorage.getItem("selectedUserCode"),
-            },
-          ],
-        }),
-      });
+  showConfirmationToast(
+    `Are you sure you want to ${actionText} this Family request?`,
+    async () => {
+      try {
+        const response = await fetch(`${config.apiBaseUrl}/ApproveFamilyRequest`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            approvalData: [
+              {
+                detail_id: row.detail_id,
+                info_request_id: row.info_request_id,
+                company_code: row.company_code,
+                EmployeeId: row.EmployeeId,
+                Location_Code,
+                request_status: status,
+                created_by: sessionStorage.getItem("selectedUserCode"),
+                modified_by: sessionStorage.getItem("selectedUserCode"),
+              },
+            ],
+          }),
+        });
 
-      if (response.ok) {
-        toast.success(`Family Request ${status}`);
-        fetchFamilyData();
-      } else {
-        const err = await response.json();
-        toast.error(err.message || "Failed");
+        if (response.ok) {
+          toast.success(`Family Request ${status}`);
+          fetchFamilyData();
+        } else {
+          const err = await response.json();
+          toast.error(err.message || "Failed");
+        }
+      } catch (error) {
+        console.error(error);
+        toast.error("Something went wrong");
       }
-    } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong");
+    },
+    () => {
+      toast.info(`Family request ${cancelActionText} cancelled.`);
     }
-  };
+  );
+};
 
   const familyColumnDefs = [
     {
@@ -3275,7 +3328,8 @@ const handleApproval = async (type, id, row, isApproved) => {
     {
       headerName: "Created By",
       field: "created_by",
-      cellStyle: { textAlign: "center" }
+      cellStyle: { textAlign: "center" },
+      hide: true,
     },
     {
       headerName: "Created Date",
@@ -3417,46 +3471,56 @@ const handleApproval = async (type, id, row, isApproved) => {
   };
 
   const handleAssetApproval = async (row, isApproved) => {
-    try {
-      const status = isApproved ? "Approved" : "Rejected";
+  const status = isApproved ? "Approved" : "Rejected";
+  const actionText = isApproved ? "approve" : "reject";
+  const cancelActionText = isApproved ? "approval" : "rejection";
 
-      const response = await fetch(`${config.apiBaseUrl}/ApproveAssetRequest`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          approvalData: [
-            {
-              DetailID: row.DetailID,
-              info_request_id: row.info_request_id,
-              company_code: row.company_code,
-              EmployeeID: row.EmployeeID,
-              request_status: status,
-              AssetID: row.AssetID,
-              Location_Code,
-              ExpectedReturnDate: row.ExpectedReturnDate,
-              ActualReturnDate: row.ActualReturnDate,
-              Remarks: row.Remarks,
-              CreatedBy: sessionStorage.getItem("selectedUserCode"),
-              ModifiedBy: sessionStorage.getItem("selectedUserCode"),
-            },
-          ],
-        }),
-      });
+  showConfirmationToast(
+    `Are you sure you want to ${actionText} this Asset request?`,
+    async () => {
+      try {
+        const response = await fetch(`${config.apiBaseUrl}/ApproveAssetRequest`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            approvalData: [
+              {
+                DetailID: row.DetailID,
+                info_request_id: row.info_request_id,
+                company_code: row.company_code,
+                EmployeeID: row.EmployeeID,
+                request_status: status,
+                AssetID: row.AssetID,
+                Location_Code,
+                ExpectedReturnDate: row.ExpectedReturnDate,
+                ActualReturnDate: row.ActualReturnDate,
+                Remarks: row.Remarks,
+                CreatedBy: sessionStorage.getItem("selectedUserCode"),
+                ModifiedBy: sessionStorage.getItem("selectedUserCode"),
+              },
+            ],
+          }),
+        });
 
-      if (response.ok) {
-        toast.success(`Asset Request ${status}`);
-        fetchAssetData();
-      } else {
-        const err = await response.json();
-        toast.error(err.message || "Failed");
+        if (response.ok) {
+          toast.success(`Asset Request ${status}`);
+          fetchAssetData();
+        } else {
+          const err = await response.json();
+          toast.error(err.message || "Failed");
+        }
+      } catch (error) {
+        console.error(error);
+        toast.error("Something went wrong");
       }
-    } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong");
+    },
+    () => {
+      toast.info(`Asset request ${cancelActionText} cancelled.`);
     }
-  };
+  );
+};
 
   const assetColumnDefs = [
     {
@@ -3646,42 +3710,55 @@ const handleApproval = async (type, id, row, isApproved) => {
   };
 
   const handleDocumentApproval = async (row, isApproved) => {
-    try {
-      const status = isApproved ? "Approved" : "Rejected";
+  const status = isApproved ? "Approved" : "Rejected";
+  const actionText = isApproved ? "approve" : "reject";
+  const cancelActionText = isApproved ? "approval" : "rejection";
 
-      const response = await fetch(`${config.apiBaseUrl}/ApproveDocumentRequest`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          approvalData: [
-            {
-              detail_id: row.detail_id,
-              info_request_id: row.info_request_id,
-              company_code: row.company_code,
-              EmployeeId: row.EmployeeId,
-              request_status: status,
-              Location_Code,
-              created_by: sessionStorage.getItem("selectedUserCode"),
-              modified_by: sessionStorage.getItem("selectedUserCode"),
+  showConfirmationToast(
+    `Are you sure you want to ${actionText} this Document request?`,
+    async () => {
+      try {
+        const response = await fetch(
+          `${config.apiBaseUrl}/ApproveDocumentRequest`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
             },
-          ],
-        }),
-      });
+            body: JSON.stringify({
+              approvalData: [
+                {
+                  detail_id: row.detail_id,
+                  info_request_id: row.info_request_id,
+                  company_code: row.company_code,
+                  EmployeeId: row.EmployeeId,
+                  request_status: status,
+                  Location_Code,
+                  created_by: sessionStorage.getItem("selectedUserCode"),
+                  modified_by: sessionStorage.getItem("selectedUserCode"),
+                },
+              ],
+            }),
+          }
+        );
 
-      if (response.ok) {
-        toast.success(`Document Request ${status}`);
-        fetchDocumentData();
-      } else {
-        const error = await response.json();
-        toast.error(error.message || "Failed");
+        if (response.ok) {
+          toast.success(`Document Request ${status}`);
+          fetchDocumentData();
+        } else {
+          const error = await response.json();
+          toast.error(error.message || "Failed");
+        }
+      } catch (error) {
+        console.error(error);
+        toast.error("Something went wrong");
       }
-    } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong");
+    },
+    () => {
+      toast.info(`Document request ${cancelActionText} cancelled.`);
     }
-  };
+  );
+};
 
   const documentColumnDefs = [
     {
@@ -3748,6 +3825,7 @@ const handleApproval = async (type, id, row, isApproved) => {
       headerName: "Created By",
       field: "created_by",
       cellStyle: { textAlign: "center" },
+      hide: true,
     },
     {
       headerName: "Created Date",
