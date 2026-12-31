@@ -116,10 +116,61 @@ function RequestReport({ }) {
       url = `${config.apiBaseUrl}/GetAcademicRequestDetails`;
 
       body = {
-        Info_request_id: safeId,
-        request_status: status,
         company_code,
-        Location_Code
+        Location_Code,
+        Info_request_id: requestData.mode === "item" ? Number(safeId) || 0 : 0,
+        EmployeeId: requestData.mode === "item" ? safeEmpId : "",
+        column_name: "",
+        from_date: null,
+        to_date: null,
+      };
+    } else if (type === "Document") {
+      url = `${config.apiBaseUrl}/GetDocumentsRequestDetails`;
+
+      body = {
+        company_code,
+        Location_Code,
+        Info_request_id: requestData.mode === "item" ? Number(safeId) || 0 : 0,
+        EmployeeId: requestData.mode === "item" ? safeEmpId : "",
+        column_name: "",
+        from_date: null,
+        to_date: null,
+      };
+    } else if (type === "Asset") {
+      url = `${config.apiBaseUrl}/GetAssetRequestDetails`;
+
+      body = {
+        company_code,
+        Location_Code,
+        Info_request_id: requestData.mode === "item" ? Number(safeId) || 0 : 0,
+        EmployeeId: requestData.mode === "item" ? safeEmpId : "",
+        FieldName: "",
+        FromDate: "",
+        ToDate: "",
+      };
+    } else if (type === "Employee") {
+      url = `${config.apiBaseUrl}/GetPersonalRequestDetails`;
+
+      body = {
+        company_code,
+        Location_Code,
+        info_request_id: requestData.mode === "item" ? Number(safeId) || 0 : 0,
+        EmployeeId: requestData.mode === "item" ? safeEmpId : "",
+        column_name: "",
+        from_date: null,
+        to_date: null,
+      };
+    } else if (type === "Family") {
+      url = `${config.apiBaseUrl}/GetFamilyRequestDetails`;
+
+      body = {
+        company_code,
+        Location_Code,
+        Info_request_id: requestData.mode === "item" ? Number(safeId) || 0 : 0,
+        EmployeeId: requestData.mode === "item" ? safeEmpId : "",
+        column_name: "",
+        from_date: null,
+        to_date: null,
       };
     } else if (type === "Comp Off") {
       url = `${config.apiBaseUrl}/compOffRequestReport`;
@@ -2503,11 +2554,11 @@ const handleApproval = async (type, id, row, isApproved) => {
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
-  useEffect(() => {
-    if (requestType === "Academic") {
-      fetchAcademicData();
-    }
-  }, [requestType]);
+  // useEffect(() => {
+  //   if (requestType === "Academic") {
+  //     fetchAcademicData();
+  //   }
+  // }, [requestType]);
 
   const fetchAcademicData = async () => {
     try {
@@ -2520,9 +2571,18 @@ const handleApproval = async (type, id, row, isApproved) => {
           headers: {
             "Content-Type": "application/json",
           },
+          // body: JSON.stringify({
+          //   company_code: sessionStorage.getItem("selectedCompanyCode"),
+          //   Location_Code
+          // }),
           body: JSON.stringify({
             company_code: sessionStorage.getItem("selectedCompanyCode"),
-            Location_Code
+            Info_request_id: mode === "item" ? Number(searchId) || 0 : 0,
+            EmployeeId: mode === "item" ? searchEmpId : "",
+            column_name: "",
+            from_date: null,
+            to_date: null,
+            Location_Code,
           }),
         },
       );
@@ -2863,11 +2923,11 @@ const handleApproval = async (type, id, row, isApproved) => {
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
-  useEffect(() => {
-    if (requestType === "Employee") {
-      fetchPersonalData();
-    }
-  }, [requestType]);
+  // useEffect(() => {
+  //   if (requestType === "Employee") {
+  //     fetchPersonalData();
+  //   }
+  // }, [requestType]);
 
   const fetchPersonalData = async () => {
     try {
@@ -2877,8 +2937,17 @@ const handleApproval = async (type, id, row, isApproved) => {
           headers: {
             "Content-Type": "application/json",
           },
+          // body: JSON.stringify({
+          //   company_code: sessionStorage.getItem("selectedCompanyCode"),
+          //   column_name: "",
+          //   Location_Code,
+          //   from_date: null,
+          //   to_date: null,
+          // }),
           body: JSON.stringify({
             company_code: sessionStorage.getItem("selectedCompanyCode"),
+            info_request_id: mode === "item" ? Number(searchId) || 0 : 0,
+            EmployeeId: mode === "item" ? searchEmpId : "",
             column_name: "",
             Location_Code,
             from_date: null,
@@ -2910,7 +2979,7 @@ const handleApproval = async (type, id, row, isApproved) => {
           },
           body: JSON.stringify({
             company_code: sessionStorage.getItem("selectedCompanyCode"),
-            Info_request_id: PersonalInfoId || 0,
+            info_request_id: PersonalInfoId || 0,
             EmployeeId: empIdacpersonalSc,
             Location_Code,
             column_name: personalColumn,
@@ -2986,6 +3055,7 @@ const handleApproval = async (type, id, row, isApproved) => {
 };
 
   const handlePersonalReset = () => {
+    setPersonalInfoId("");
     setPersonalColumn("");
     setPersonalFromDate("");
     setSelectedEmpIdpersonalSc("");
@@ -3123,11 +3193,11 @@ const handleApproval = async (type, id, row, isApproved) => {
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
-  useEffect(() => {
-    if (requestType === "Family") {
-      fetchFamilyData();
-    }
-  }, [requestType]);
+  // useEffect(() => {
+  //   if (requestType === "Family") {
+  //     fetchFamilyData();
+  //   }
+  // }, [requestType]);
 
   const fetchFamilyData = async () => {
     try {
@@ -3138,11 +3208,20 @@ const handleApproval = async (type, id, row, isApproved) => {
         headers: {
           "Content-Type": "application/json",
         },
+        // body: JSON.stringify({
+        //   company_code: sessionStorage.getItem("selectedCompanyCode"),
+        //   Info_request_id: 0,
+        //   Location_Code,
+        //   EmployeeId: "",
+        //   column_name: "",
+        //   from_date: null,
+        //   to_date: null,
+        // }),
         body: JSON.stringify({
           company_code: sessionStorage.getItem("selectedCompanyCode"),
-          Info_request_id: 0,
+          Info_request_id: mode === "item" ? Number(searchId) || 0 : 0,
           Location_Code,
-          EmployeeId: "",
+          EmployeeId: mode === "item" ? searchEmpId : "",
           column_name: "",
           from_date: null,
           to_date: null,
@@ -3380,15 +3459,15 @@ const handleFamilyApproval = async (row, isApproved) => {
       body: JSON.stringify({ company_code, Location_Code }),
     })
       .then((data) => data.json())
-      .then((val) => setEmpIdassetSc(val))
+      .then((val) => setEmpIdDropassetSc(val))
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
-  useEffect(() => {
-    if (requestType === "Asset") {
-      fetchAssetData();
-    }
-  }, [requestType]);
+  // useEffect(() => {
+  //   if (requestType === "Asset") {
+  //     fetchAssetData();
+  //   }
+  // }, [requestType]);
 
   const fetchAssetData = async () => {
     try {
@@ -3399,10 +3478,16 @@ const handleFamilyApproval = async (row, isApproved) => {
         headers: {
           "Content-Type": "application/json",
         },
+        // body: JSON.stringify({
+        //   company_code: sessionStorage.getItem("selectedCompanyCode"),
+        //   Location_Code,
+        //   Info_request_id: 0,
+        // }),
         body: JSON.stringify({
           company_code: sessionStorage.getItem("selectedCompanyCode"),
           Location_Code,
-          Info_request_id: 0,
+          Info_request_id: mode === "item" ? Number(searchId) || 0 : 0,
+          EmployeeId: mode === "item" ? searchEmpId : "",
         }),
       });
 
@@ -3625,11 +3710,11 @@ const handleFamilyApproval = async (row, isApproved) => {
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
-  useEffect(() => {
-    if (requestType === "Document") {
-      fetchDocumentData();
-    }
-  }, [requestType]);
+  // useEffect(() => {
+  //   if (requestType === "Document") {
+  //     fetchDocumentData();
+  //   }
+  // }, [requestType]);
 
   const fetchDocumentData = async () => {
     try {
@@ -3640,14 +3725,23 @@ const handleFamilyApproval = async (row, isApproved) => {
         headers: {
           "Content-Type": "application/json",
         },
+        // body: JSON.stringify({
+        //   company_code: sessionStorage.getItem("selectedCompanyCode"),
+        //   Info_request_id: 0,
+        //   EmployeeId: "",
+        //   column_name: "",
+        //   from_date: null,
+        //   to_date: null,
+        //   Location_Code
+        // }),
         body: JSON.stringify({
           company_code: sessionStorage.getItem("selectedCompanyCode"),
-          Info_request_id: 0,
-          EmployeeId: "",
+          Info_request_id: mode === "item" ? Number(searchId) || 0 : 0,
+          EmployeeId: mode === "item" ? searchEmpId : "",
           column_name: "",
           from_date: null,
           to_date: null,
-          Location_Code
+          Location_Code,
         }),
       });
 

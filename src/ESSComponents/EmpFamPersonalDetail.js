@@ -37,7 +37,9 @@ function EmpFamPersonalDetail({ }) {
       ],
     },
   ]);
-  const [EmployeeId, setEmployeeId] = useState("");
+  const [EmployeeId, setEmployeeId] = useState(
+  sessionStorage.getItem("selectedUserCode") || ""
+);
   const [error, setError] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [relativedrop, setrelationdrop] = useState([]);
@@ -871,13 +873,12 @@ function EmpFamPersonalDetail({ }) {
                       }))
                     }
                     onChange={(selectedRelation) =>
-                      RelationInputChange(
-                        relationGroup.relation,
-                        index,
-                        "selectRelation", // ✅ IMPORTANT (match state)
-                        selectedRelation,
-                      )
-                    }
+  handleChangeRelation(
+    selectedRelation,
+    relationGroup.relation,
+    index
+  )
+}
                   />
 
                   <label
