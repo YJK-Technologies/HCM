@@ -1276,10 +1276,10 @@ const Dashboard = () => {
       const groupedFamily = {};
 
       familyChangeData.forEach((row) => {
-        if (!groupedFamily[row.Info_request_id]) {
+        if (!groupedFamily[row.info_request_id]) {
           groupedFamily[row.Info_request_id] = {
             type: "Family",
-            id: row.Info_request_id,
+            id: row.info_request_id,
             EmployeeId: row.EmployeeId,
             EmployeeName: row.Employee_Name,
             title: "Detail Changes",
